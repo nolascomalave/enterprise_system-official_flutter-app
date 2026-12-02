@@ -79,7 +79,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get verify => 'Verificar';
 
   @override
-  String get backToLogin => 'Volver al inicio de sesión';
+  String get backToLogin => 'Volver a iniciar sesión';
 
   @override
   String get errorGeneric => 'Algo ha salido mal. Inténtalo de nuevo.';
@@ -1081,4 +1081,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cancellationReasonLabel => 'Motivo de cancelación';
+
+  @override
+  String get onboardingTitle => 'Registra tu empresa';
+
+  @override
+  String get onboardingSubtitle =>
+      'Crea tu espacio de trabajo y tu cuenta de administrador.';
+
+  @override
+  String get onboardingCompanySection => 'Datos de la empresa';
+
+  @override
+  String get onboardingAdminSection => 'Datos del administrador';
+
+  @override
+  String get companyNameLabel => 'Nombre de la empresa';
+
+  @override
+  String get companyNameHint => 'Acme Corporation';
+
+  @override
+  String get slugLabel => 'Slug';
+
+  @override
+  String get slugHint => 'acme-corporation';
+
+  @override
+  String get slugHelp => 'Identificador URL. Puedes editar el valor generado.';
+
+  @override
+  String get confirmPasswordLabel => 'Confirmar contraseña';
+
+  @override
+  String get createCompany => 'Crear empresa';
+
+  @override
+  String get onboardingSuccessTitle => '¡Empresa registrada!';
+
+  @override
+  String onboardingSuccessMessage(String slug) {
+    return 'La empresa $slug fue creada. Inicia sesión con tus credenciales de administrador.';
+  }
+
+  @override
+  String get goToLogin => 'Ir a iniciar sesión';
+
+  @override
+  String get slugTaken => 'Este slug ya está en uso.';
+
+  @override
+  String get emailTaken => 'Este correo ya está registrado.';
+
+  @override
+  String get onboardingConflictUnknown =>
+      'El slug o el correo del administrador ya están en uso.';
+
+  @override
+  String get onboardingError =>
+      'No se pudo registrar la empresa. Inténtalo de nuevo.';
+
+  @override
+  String get invalidSlug => 'Usa minúsculas, números y guiones.';
+
+  @override
+  String get invalidEmail => 'Introduce un correo válido.';
+
+  @override
+  String get passwordMinLength => 'Mínimo 8 caracteres.';
+
+  @override
+  String get passwordMismatch => 'Las contraseñas no coinciden.';
 }

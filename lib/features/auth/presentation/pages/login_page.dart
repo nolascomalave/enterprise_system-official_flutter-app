@@ -116,7 +116,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(l10n.passwordLabel, style: theme.textTheme.labelLarge),
+              Expanded(
+                child: Text(
+                  l10n.passwordLabel,
+                  style: theme.textTheme.labelLarge,
+                ),
+              ),
               TextButton(
                 onPressed: () =>
                     ScaffoldMessenger.of(context)
@@ -180,9 +185,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ],
           const SizedBox(height: 16),
           OutlinedButton.icon(
-            onPressed: () =>
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+            onPressed: () => context.go(AppRoutes.register),
             icon: const Icon(Icons.add_business_outlined, size: 16),
             label: Text(l10n.registerCompany),
             style: OutlinedButton.styleFrom(

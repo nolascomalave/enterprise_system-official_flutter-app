@@ -439,5 +439,34 @@
   "relationshipNotFound": "Relationship not found",
   "relationshipDetailError": "Could not load the relationship",
   "relationshipNoActions": "No actions available for this status and role.",
-  "cancellationReasonLabel": "Cancellation reason"
+  "cancellationReasonLabel": "Cancellation reason",
+  "onboardingTitle": "Register your company",
+  "onboardingSubtitle": "Create your workspace and administrator account.",
+  "onboardingCompanySection": "Company details",
+  "onboardingAdminSection": "Administrator details",
+  "companyNameLabel": "Company name",
+  "companyNameHint": "Acme Corporation",
+  "slugLabel": "Slug",
+  "slugHint": "acme-corporation",
+  "slugHelp": "URL identifier. You can edit the generated value.",
+  "confirmPasswordLabel": "Confirm password",
+  "createCompany": "Create company",
+  "onboardingSuccessTitle": "Company registered!",
+  "onboardingSuccessMessage": "The company {slug} was created. Sign in with your admin credentials.",
+  "goToLogin": "Go to sign in",
+  "slugTaken": "This slug is already in use.",
+  "emailTaken": "This email is already registered.",
+  "onboardingConflictUnknown": "The slug or the administrator email is already in use.",
+  "onboardingError": "Could not register the company. Please try again.",
+  "invalidSlug": "Use lowercase letters, numbers and hyphens.",
+  "invalidEmail": "Enter a valid email.",
+  "passwordMinLength": "At least 8 characters.",
+  "passwordMismatch": "Passwords do not match.",
+  "@onboardingSuccessMessage": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      }
+    }
+  }
 }

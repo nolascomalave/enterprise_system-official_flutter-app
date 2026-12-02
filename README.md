@@ -173,4 +173,11 @@ flutter build web
   - DTO ampliado: IDs reales (`holding_tenant_id`/`subsidiary_tenant_id`), `requested_at`, `approved_at`, `rejected_at`, `canceled_at`, `revoked_at`, `cancellation_reason`, `revocation_reason` y token emitido (`token_emitted_at`/`issued_at`).
   - Timeline independiente para CANCELED, REJECTED y REVOKED; header de REVOKED en rojo apagado distinto de CANCELED.
   - Tests: notifier, repositorio (mapeo de nuevos campos), timeline aprobada/rechazada/revocada/cancelada/pending.
+- **Onboarding (registro de empresa, `/register`):**
+  - DTOs `RegisterTenantRequestDto`/`RegisterTenantResponseDto`, repositorio `POST /onboarding/register`, caso de uso y `OnboardingNotifier` (initial/loading/success/error).
+  - Formulario V5 en dos secciones (empresa y administrador) con slug autogenerado editable, confirmación de contraseña, validaciones y botón gradiente.
+  - Login → “Registrar nueva empresa” navega a `/register` (ruta pública en el redirect).
+  - 409: errores por campo cuando el backend identifica slug/email; si devuelve un conflicto genérico, banner claro de “slug o correo en uso”.
+  - Éxito: diálogo con el slug y navegación a `/login`; i18n es/en completo.
+  - Tests: repositorio (payload/mapeo/409), notifier (éxito/conflicto), formulario (payload, error por campo, éxito) y navegación Login→Registro.
 - Siguiente iteración: nuevas features o ajustes contra el backend real.

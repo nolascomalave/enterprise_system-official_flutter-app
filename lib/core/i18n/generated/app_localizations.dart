@@ -2143,6 +2143,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancellation reason'**
   String get cancellationReasonLabel;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your company'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your workspace and administrator account.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingCompanySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Company details'**
+  String get onboardingCompanySection;
+
+  /// No description provided for @onboardingAdminSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator details'**
+  String get onboardingAdminSection;
+
+  /// No description provided for @companyNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get companyNameLabel;
+
+  /// No description provided for @companyNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Acme Corporation'**
+  String get companyNameHint;
+
+  /// No description provided for @slugLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Slug'**
+  String get slugLabel;
+
+  /// No description provided for @slugHint.
+  ///
+  /// In en, this message translates to:
+  /// **'acme-corporation'**
+  String get slugHint;
+
+  /// No description provided for @slugHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'URL identifier. You can edit the generated value.'**
+  String get slugHelp;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @createCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Create company'**
+  String get createCompany;
+
+  /// No description provided for @onboardingSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Company registered!'**
+  String get onboardingSuccessTitle;
+
+  /// No description provided for @onboardingSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The company {slug} was created. Sign in with your admin credentials.'**
+  String onboardingSuccessMessage(String slug);
+
+  /// No description provided for @goToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to sign in'**
+  String get goToLogin;
+
+  /// No description provided for @slugTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This slug is already in use.'**
+  String get slugTaken;
+
+  /// No description provided for @emailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get emailTaken;
+
+  /// No description provided for @onboardingConflictUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The slug or the administrator email is already in use.'**
+  String get onboardingConflictUnknown;
+
+  /// No description provided for @onboardingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not register the company. Please try again.'**
+  String get onboardingError;
+
+  /// No description provided for @invalidSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Use lowercase letters, numbers and hyphens.'**
+  String get invalidSlug;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email.'**
+  String get invalidEmail;
+
+  /// No description provided for @passwordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters.'**
+  String get passwordMinLength;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordMismatch;
 }
 
 class _AppLocalizationsDelegate

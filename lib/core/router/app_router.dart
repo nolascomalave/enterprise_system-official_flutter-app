@@ -10,6 +10,7 @@ import '../../features/departments/presentation/pages/department_detail_page.dar
 import '../../features/departments/presentation/pages/departments_page.dart';
 import '../../features/employees/presentation/pages/employee_detail_page.dart';
 import '../../features/employees/presentation/pages/employees_list_page.dart';
+import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/parties/presentation/pages/parties_list_page.dart';
 import '../../features/parties/presentation/pages/party_detail_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
@@ -21,6 +22,7 @@ import 'branch_routes.dart';
 abstract final class AppRoutes {
   static const String login = '/login';
   static const String twoFactor = '/login/2fa';
+  static const String register = '/register';
   static const String dashboard = BranchRoutes.dashboard;
 }
 
@@ -35,7 +37,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       final hasSession = await storage.hasSession();
       final location = state.matchedLocation;
       final isAuthRoute =
-          location == AppRoutes.login || location == AppRoutes.twoFactor;
+          location == AppRoutes.login ||
+          location == AppRoutes.twoFactor ||
+          location == AppRoutes.register;
 
       if (!hasSession && !isAuthRoute) return AppRoutes.login;
       if (hasSession && isAuthRoute) return AppRoutes.dashboard;
@@ -51,6 +55,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.twoFactor,
         name: 'twoFactor',
         builder: (context, state) => const TwoFactorPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        name: 'register',
+        builder: (context, state) => const OnboardingPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

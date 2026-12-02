@@ -1073,4 +1073,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancellationReasonLabel => 'Cancellation reason';
+
+  @override
+  String get onboardingTitle => 'Register your company';
+
+  @override
+  String get onboardingSubtitle =>
+      'Create your workspace and administrator account.';
+
+  @override
+  String get onboardingCompanySection => 'Company details';
+
+  @override
+  String get onboardingAdminSection => 'Administrator details';
+
+  @override
+  String get companyNameLabel => 'Company name';
+
+  @override
+  String get companyNameHint => 'Acme Corporation';
+
+  @override
+  String get slugLabel => 'Slug';
+
+  @override
+  String get slugHint => 'acme-corporation';
+
+  @override
+  String get slugHelp => 'URL identifier. You can edit the generated value.';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get createCompany => 'Create company';
+
+  @override
+  String get onboardingSuccessTitle => 'Company registered!';
+
+  @override
+  String onboardingSuccessMessage(String slug) {
+    return 'The company $slug was created. Sign in with your admin credentials.';
+  }
+
+  @override
+  String get goToLogin => 'Go to sign in';
+
+  @override
+  String get slugTaken => 'This slug is already in use.';
+
+  @override
+  String get emailTaken => 'This email is already registered.';
+
+  @override
+  String get onboardingConflictUnknown =>
+      'The slug or the administrator email is already in use.';
+
+  @override
+  String get onboardingError =>
+      'Could not register the company. Please try again.';
+
+  @override
+  String get invalidSlug => 'Use lowercase letters, numbers and hyphens.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email.';
+
+  @override
+  String get passwordMinLength => 'At least 8 characters.';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match.';
 }
