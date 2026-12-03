@@ -27,8 +27,7 @@ class PreferencesNotifier extends _$PreferencesNotifier {
   Future<void> setTheme(ThemePreference theme) =>
       _update({'theme': theme.apiValue});
 
-  Future<void> setLocale(String localeCode) =>
-      _update({'locale': localeCode});
+  Future<void> setLocale(String localeCode) => _update({'locale': localeCode});
 
   Future<void> _update(Map<String, dynamic> partial) async {
     final current = state.value ?? UserPreferences.defaults;

@@ -1,4 +1,5 @@
 import 'package:enterprise_app/core/i18n/app_localizations_delegates.dart';
+import 'package:enterprise_app/core/utils/form_submission_error.dart';
 
 import 'package:enterprise_app/features/parties/domain/entities/party.dart';
 import 'package:enterprise_app/features/parties/domain/repositories/parties_repository.dart';
@@ -7,7 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  Widget buildForm({ValueChanged<CreatePartyParams>? captured}) {
+  Widget buildForm({
+    ValueChanged<CreatePartyParams>? captured,
+    FormSubmissionError? submissionError,
+  }) {
     return MaterialApp(
       locale: const Locale('es'),
       localizationsDelegates: appLocalizationsDelegates,
@@ -20,7 +24,7 @@ void main() {
           child: CreatePartyForm(
             onSubmit: (params) async {
               captured?.call(params);
-              return null;
+              return submissionError;
             },
           ),
         ),
@@ -82,5 +86,34 @@ void main() {
     expect(captured!.legalName, 'Globex Industries S.A.');
     expect(captured!.taxId, 'G87654321');
     expect(captured!.firstName, isNull);
+  });
+
+  testWidgets('muestra los errores por campo del backend', (tester) async {
+    await tester.pumpWidget(
+      buildForm(
+        submissionError: const FormSubmissionError(
+          'Datos inválidos',
+          fieldErrors: {
+            'legal_name': 'La razón social ya existe',
+            'tax_id': 'Tax ID inválido',
+          },
+        ),
+      ),
+    );
+
+    await tester.tap(find.byKey(const Key('party-type-organization')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('display_name')), 'Globex');
+    await tester.enterText(
+      find.byKey(const Key('legal_name')),
+      'Globex Industries S.A.',
+    );
+    await tester.enterText(find.byKey(const Key('tax_id')), 'G87654321');
+    await tester.tap(find.text('Guardar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Datos inválidos'), findsOneWidget);
+    expect(find.text('La razón social ya existe'), findsOneWidget);
+    expect(find.text('Tax ID inválido'), findsOneWidget);
   });
 }

@@ -75,7 +75,10 @@ void main() {
 
   test('setTheme guarda en backend y actualiza el estado', () async {
     repository = FakePreferencesRepository(
-      current: const UserPreferences(theme: ThemePreference.system, localeCode: 'es'),
+      current: const UserPreferences(
+        theme: ThemePreference.system,
+        localeCode: 'es',
+      ),
     );
     container = buildContainer(repository);
     final sub = container.listen(preferencesProvider, (_, _) {});
@@ -88,12 +91,18 @@ void main() {
 
     expect(repository.lastUpdate?['theme'], 'dark');
     expect(repository.lastUpdate?['locale'], 'es');
-    expect(container.read(preferencesProvider).value?.theme, ThemePreference.dark);
+    expect(
+      container.read(preferencesProvider).value?.theme,
+      ThemePreference.dark,
+    );
   });
 
   test('setLocale guarda el idioma y conserva el tema', () async {
     repository = FakePreferencesRepository(
-      current: const UserPreferences(theme: ThemePreference.light, localeCode: 'es'),
+      current: const UserPreferences(
+        theme: ThemePreference.light,
+        localeCode: 'es',
+      ),
     );
     container = buildContainer(repository);
     final sub = container.listen(preferencesProvider, (_, _) {});
@@ -110,7 +119,10 @@ void main() {
 
   test('si el PUT falla, revierte el estado', () async {
     repository = FakePreferencesRepository(
-      current: const UserPreferences(theme: ThemePreference.system, localeCode: 'es'),
+      current: const UserPreferences(
+        theme: ThemePreference.system,
+        localeCode: 'es',
+      ),
     );
     container = buildContainer(repository);
     final sub = container.listen(preferencesProvider, (_, _) {});
@@ -125,6 +137,9 @@ void main() {
       throwsA(isA<StateError>()),
     );
 
-    expect(container.read(preferencesProvider).value?.theme, ThemePreference.system);
+    expect(
+      container.read(preferencesProvider).value?.theme,
+      ThemePreference.system,
+    );
   });
 }

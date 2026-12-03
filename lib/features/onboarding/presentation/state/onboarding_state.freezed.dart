@@ -126,13 +126,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( RegisteredTenant result)?  success,TResult Function( String? message,  OnboardingConflictField? conflictField,  bool conflict)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( RegisteredTenant result)?  success,TResult Function( String? message,  OnboardingConflictField? conflictField,  bool conflict,  Map<String, String> fieldErrors)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case OnboardingInitial() when initial != null:
 return initial();case OnboardingLoading() when loading != null:
 return loading();case OnboardingSuccess() when success != null:
 return success(_that.result);case OnboardingError() when error != null:
-return error(_that.message,_that.conflictField,_that.conflict);case _:
+return error(_that.message,_that.conflictField,_that.conflict,_that.fieldErrors);case _:
   return orElse();
 
 }
@@ -150,13 +150,13 @@ return error(_that.message,_that.conflictField,_that.conflict);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( RegisteredTenant result)  success,required TResult Function( String? message,  OnboardingConflictField? conflictField,  bool conflict)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( RegisteredTenant result)  success,required TResult Function( String? message,  OnboardingConflictField? conflictField,  bool conflict,  Map<String, String> fieldErrors)  error,}) {final _that = this;
 switch (_that) {
 case OnboardingInitial():
 return initial();case OnboardingLoading():
 return loading();case OnboardingSuccess():
 return success(_that.result);case OnboardingError():
-return error(_that.message,_that.conflictField,_that.conflict);}
+return error(_that.message,_that.conflictField,_that.conflict,_that.fieldErrors);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +170,13 @@ return error(_that.message,_that.conflictField,_that.conflict);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( RegisteredTenant result)?  success,TResult? Function( String? message,  OnboardingConflictField? conflictField,  bool conflict)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( RegisteredTenant result)?  success,TResult? Function( String? message,  OnboardingConflictField? conflictField,  bool conflict,  Map<String, String> fieldErrors)?  error,}) {final _that = this;
 switch (_that) {
 case OnboardingInitial() when initial != null:
 return initial();case OnboardingLoading() when loading != null:
 return loading();case OnboardingSuccess() when success != null:
 return success(_that.result);case OnboardingError() when error != null:
-return error(_that.message,_that.conflictField,_that.conflict);case _:
+return error(_that.message,_that.conflictField,_that.conflict,_that.fieldErrors);case _:
   return null;
 
 }
@@ -320,12 +320,19 @@ as RegisteredTenant,
 
 
 class OnboardingError implements OnboardingState {
-  const OnboardingError({this.message, this.conflictField, this.conflict = false});
+  const OnboardingError({this.message, this.conflictField, this.conflict = false,  Map<String, String> fieldErrors = const <String, String>{}}): _fieldErrors = fieldErrors;
   
 
  final  String? message;
  final  OnboardingConflictField? conflictField;
 @JsonKey() final  bool conflict;
+ final  Map<String, String> _fieldErrors;
+@JsonKey() Map<String, String> get fieldErrors {
+  if (_fieldErrors is EqualUnmodifiableMapView) return _fieldErrors;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_fieldErrors);
+}
+
 
 /// Create a copy of OnboardingState
 /// with the given fields replaced by the non-null parameter values.
@@ -337,18 +344,18 @@ $OnboardingErrorCopyWith<OnboardingError> get copyWith => _$OnboardingErrorCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingError&&(identical(other.message, message) || other.message == message)&&(identical(other.conflictField, conflictField) || other.conflictField == conflictField)&&(identical(other.conflict, conflict) || other.conflict == conflict));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingError&&(identical(other.message, message) || other.message == message)&&(identical(other.conflictField, conflictField) || other.conflictField == conflictField)&&(identical(other.conflict, conflict) || other.conflict == conflict)&&const DeepCollectionEquality().equals(other.fieldErrors, _fieldErrors));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message,conflictField,conflict);
+    return Object.hash(runtimeType,message,conflictField,conflict,const DeepCollectionEquality().hash(_fieldErrors));
 }
 
 @override
 String toString() {
-    return 'OnboardingState.error(message: $message, conflictField: $conflictField, conflict: $conflict)';
+    return 'OnboardingState.error(message: $message, conflictField: $conflictField, conflict: $conflict, fieldErrors: $fieldErrors)';
 }
 
 
@@ -359,7 +366,7 @@ abstract mixin class $OnboardingErrorCopyWith<$Res> implements $OnboardingStateC
   factory $OnboardingErrorCopyWith(OnboardingError value, $Res Function(OnboardingError) _then) = _$OnboardingErrorCopyWithImpl;
 @useResult
 $Res call({
- String? message, OnboardingConflictField? conflictField, bool conflict
+ String? message, OnboardingConflictField? conflictField, bool conflict, Map<String, String> fieldErrors
 });
 
 
@@ -376,12 +383,13 @@ class _$OnboardingErrorCopyWithImpl<$Res>
 
 /// Create a copy of OnboardingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = freezed,Object? conflictField = freezed,Object? conflict = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? message = freezed,Object? conflictField = freezed,Object? conflict = null,Object? fieldErrors = null,}) {
   return _then(OnboardingError(
 message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,conflictField: freezed == conflictField ? _self.conflictField : conflictField // ignore: cast_nullable_to_non_nullable
 as OnboardingConflictField?,conflict: null == conflict ? _self.conflict : conflict // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,fieldErrors: null == fieldErrors ? _self._fieldErrors : fieldErrors // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
   ));
 }
 

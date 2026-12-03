@@ -17,16 +17,16 @@ enum ThemePreference {
   String get apiValue => name;
 
   String get label => switch (this) {
-        ThemePreference.light => 'Claro',
-        ThemePreference.dark => 'Oscuro',
-        ThemePreference.system => 'Sistema',
-      };
+    ThemePreference.light => 'Claro',
+    ThemePreference.dark => 'Oscuro',
+    ThemePreference.system => 'Sistema',
+  };
 
   ThemeMode get themeMode => switch (this) {
-        ThemePreference.light => ThemeMode.light,
-        ThemePreference.dark => ThemeMode.dark,
-        ThemePreference.system => ThemeMode.system,
-      };
+    ThemePreference.light => ThemeMode.light,
+    ThemePreference.dark => ThemeMode.dark,
+    ThemePreference.system => ThemeMode.system,
+  };
 }
 
 /// Preferencias de UI del usuario (`GET/PUT /users/me/preferences`).
@@ -72,8 +72,8 @@ class UserPreferences {
   }
 
   Map<String, dynamic> toMap() => {
-        ...raw,
-        'theme': theme.apiValue,
-        'locale': localeCode,
-      };
+    ...raw,
+    'theme': theme.apiValue,
+    'locale': localeCode,
+  };
 }

@@ -19,6 +19,9 @@ sealed class LoginState with _$LoginState {
   const factory LoginState.requiresTwoFactor(String tempToken) =
       LoginRequiresTwoFactor;
 
-  const factory LoginState.error(String message, {LoginErrorKind? kind}) =
-      LoginError;
+  const factory LoginState.error(
+    String message, {
+    LoginErrorKind? kind,
+    @Default(<String, String>{}) Map<String, String> fieldErrors,
+  }) = LoginError;
 }

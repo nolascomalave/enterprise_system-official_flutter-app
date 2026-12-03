@@ -43,6 +43,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
         throw OnboardingConflictException(
           field: _conflictField(body),
           message: _conflictMessage(body),
+          details: _conflictDetails(body),
         );
       }
       throw _toApiException(error);
@@ -65,6 +66,17 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     if (body is! Map) return null;
     final message = body['error'] ?? body['message'];
     return message is String && message.isNotEmpty ? message : null;
+  }
+
+  Map<String, String> _conflictDetails(Object? body) {
+    if (body is! Map) return const {};
+    final raw = body['details'] ?? body['errors'];
+    if (raw is! Map) return const {};
+    return {
+      for (final entry in raw.entries)
+        if (entry.value is String && (entry.value as String).isNotEmpty)
+          entry.key.toString(): entry.value as String,
+    };
   }
 
   ApiException _toApiException(DioException error) {

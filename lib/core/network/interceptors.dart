@@ -3,14 +3,17 @@ import 'dart:ui';
 import 'package:dio/dio.dart';
 
 import 'api_exception.dart';
+import 'app_client_config.dart';
 import 'secure_storage_service.dart';
 
 /// Inyecta el `Authorization: Bearer <token>` y el `Accept-Language`
 /// en cada petición saliente.
 class AuthInterceptor extends QueuedInterceptor {
-  AuthInterceptor(this._storage);
+  AuthInterceptor(this._storage, {String? appClientId})
+    : _appClientId = appClientId ?? '';
 
   final SecureStorageService _storage;
+  final String _appClientId;
 
   @override
   Future<void> onRequest(
@@ -25,6 +28,12 @@ class AuthInterceptor extends QueuedInterceptor {
       'Accept-Language',
       () => PlatformDispatcher.instance.locale.toLanguageTag(),
     );
+    // El RBACMiddleware del backend exige este header en todas las rutas
+    // protegidas. No se envía vacío ni un placeholder.
+    final clientId = _appClientId.trim();
+    if (clientId.isNotEmpty && isValidAppClientId(clientId)) {
+      options.headers['X-App-Client-ID'] = clientId;
+    }
     handler.next(options);
   }
 }

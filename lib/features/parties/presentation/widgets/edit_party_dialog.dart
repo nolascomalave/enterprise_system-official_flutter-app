@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/network/api_exception.dart';
 import '../../../../core/i18n/l10n_ext.dart';
+import '../../../../core/utils/form_submission_error.dart';
+import '../../../../core/utils/validators.dart';
 import '../../domain/entities/party.dart';
 import '../../domain/entities/party_detail.dart';
 import '../../domain/repositories/parties_repository.dart';
@@ -19,7 +20,7 @@ class EditPartyDialog extends StatefulWidget {
   final PartyDetail detail;
 
   /// Devuelve un mensaje de error o `null` si la actualización fue exitosa.
-  final Future<String?> Function(UpdatePartyParams data) onSubmit;
+  final Future<FormSubmissionError?> Function(UpdatePartyParams data) onSubmit;
 
   @override
   State<EditPartyDialog> createState() => _EditPartyDialogState();
@@ -39,6 +40,7 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
 
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   bool get _isOrganization => widget.detail.isOrganization;
 
@@ -77,6 +79,7 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
 
     String? optional(TextEditingController controller) {
@@ -106,7 +109,8 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
     }
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error.message;
+      _fieldErrors = error.fieldErrors;
     });
   }
 
@@ -156,10 +160,12 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                   enabled: !_saving,
                   decoration: InputDecoration(
                     hintText: context.l10n.partyNameHint,
+                    errorText: _fieldErrors['display_name'],
                   ),
-                  validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Requerido'
-                      : null,
+                  validator: (value) => Validators.required(
+                    value,
+                    message: context.l10n.required,
+                  ),
                 ),
                 const SizedBox(height: 14),
                 Text(context.l10n.typeNotEditable, style: _labelStyle(theme)),
@@ -204,6 +210,8 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                     context.l10n.legalName,
                     const Key('edit_legal_name'),
                     _legalName,
+                    fieldName: 'legal_name',
+                    required: true,
                   ),
                   const SizedBox(height: 12),
                   _field(
@@ -211,6 +219,8 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                     context.l10n.taxId,
                     const Key('edit_tax_id'),
                     _taxId,
+                    fieldName: 'tax_id',
+                    required: true,
                   ),
                   const SizedBox(height: 12),
                   _field(
@@ -218,6 +228,7 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                     context.l10n.tradeName,
                     const Key('edit_trade_name'),
                     _tradeName,
+                    fieldName: 'trade_name',
                   ),
                 ] else ...[
                   Row(
@@ -228,6 +239,8 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                           context.l10n.firstName,
                           const Key('edit_first_name'),
                           _firstName,
+                          fieldName: 'first_name',
+                          required: true,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -237,6 +250,7 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                           context.l10n.middleName,
                           const Key('edit_middle_name'),
                           _middleName,
+                          fieldName: 'middle_name',
                         ),
                       ),
                     ],
@@ -250,6 +264,8 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                           context.l10n.lastName,
                           const Key('edit_last_name'),
                           _lastName,
+                          fieldName: 'last_name',
+                          required: true,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -259,6 +275,7 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                           context.l10n.secondLastName,
                           const Key('edit_second_last_name'),
                           _secondLastName,
+                          fieldName: 'second_last_name',
                         ),
                       ),
                     ],
@@ -269,6 +286,7 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
                     context.l10n.birthDate,
                     const Key('edit_birth_date'),
                     _birthDate,
+                    fieldName: 'birth_date',
                     hint: 'YYYY-MM-DD',
                   ),
                 ],
@@ -350,6 +368,8 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
     Key key,
     TextEditingController controller, {
     String? hint,
+    String? fieldName,
+    bool required = false,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,7 +380,14 @@ class _EditPartyDialogState extends State<EditPartyDialog> {
           key: key,
           controller: controller,
           enabled: !_saving,
-          decoration: InputDecoration(hintText: hint),
+          decoration: InputDecoration(
+            hintText: hint,
+            errorText: fieldName == null ? null : _fieldErrors[fieldName],
+          ),
+          validator: required
+              ? (value) =>
+                    Validators.required(value, message: context.l10n.required)
+              : null,
         ),
       ],
     );
@@ -395,9 +422,7 @@ Future<void> showEditPartyDialog(
             messenger.showSnackBar(SnackBar(content: Text(l10n.partyUpdated)));
             return null;
           } catch (error) {
-            return error is ApiException
-                ? error.message
-                : l10n.couldNotUpdateParty;
+            return FormSubmissionError.from(error, l10n.couldNotUpdateParty);
           }
         },
       );

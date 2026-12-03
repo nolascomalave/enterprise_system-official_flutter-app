@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/i18n/l10n_ext.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/validators.dart';
 import '../../../auth/presentation/widgets/auth_shell.dart';
 import '../../domain/errors/onboarding_conflict_exception.dart';
 import '../../domain/repositories/onboarding_repository.dart';
@@ -144,6 +145,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final error = state is OnboardingError ? state : null;
     final slugConflict = error?.conflictField == OnboardingConflictField.slug;
     final emailConflict = error?.conflictField == OnboardingConflictField.email;
+    String? serverError(String key) => error?.fieldErrors[key];
     final globalError = switch (error) {
       null => null,
       OnboardingError(conflict: true, conflictField: null) =>
@@ -213,7 +215,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               enabled: !isLoading,
                               textInputAction: TextInputAction.next,
                               onChanged: _onCompanyNameChanged,
-                              validator: _required,
+                              errorText: serverError('company_name'),
+                              validator: (value) => Validators.required(
+                                value,
+                                message: context.l10n.required,
+                              ),
                             ),
                             const SizedBox(height: 14),
                             _Field(
@@ -223,7 +229,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               controller: _taxId,
                               enabled: !isLoading,
                               textInputAction: TextInputAction.next,
-                              validator: _required,
+                              errorText: serverError('tax_id'),
+                              validator: (value) => Validators.required(
+                                value,
+                                message: context.l10n.required,
+                              ),
                             ),
                             const SizedBox(height: 14),
                             _Field(
@@ -237,7 +247,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               onChanged: (_) => _slugEdited = true,
                               errorText: slugConflict
                                   ? context.l10n.slugTaken
-                                  : null,
+                                  : serverError('slug'),
                               validator: (value) {
                                 final text = value?.trim() ?? '';
                                 if (text.isEmpty) return context.l10n.required;
@@ -264,7 +274,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                     controller: _adminFirstName,
                                     enabled: !isLoading,
                                     textInputAction: TextInputAction.next,
-                                    validator: _required,
+                                    errorText: serverError('admin_first_name'),
+                                    validator: (value) => Validators.required(
+                                      value,
+                                      message: context.l10n.required,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: 12),
@@ -276,7 +290,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                     controller: _adminLastName,
                                     enabled: !isLoading,
                                     textInputAction: TextInputAction.next,
-                                    validator: _required,
+                                    errorText: serverError('admin_first_name'),
+                                    validator: (value) => Validators.required(
+                                      value,
+                                      message: context.l10n.required,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -318,14 +336,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                   () => _obscurePassword = !_obscurePassword,
                                 ),
                               ),
-                              validator: (value) {
-                                final text = value ?? '';
-                                if (text.isEmpty) return context.l10n.required;
-                                if (text.length < 8) {
-                                  return context.l10n.passwordMinLength;
-                                }
-                                return null;
-                              },
+                              errorText: serverError('admin_password'),
+                              validator: (value) => Validators.minLength(
+                                value,
+                                8,
+                                requiredMessage: context.l10n.required,
+                                message: context.l10n.passwordMinLength,
+                              ),
                             ),
                             const SizedBox(height: 14),
                             _Field(
@@ -344,9 +361,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                 ),
                               ),
                               validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return context.l10n.required;
-                                }
+                                final requiredError = Validators.required(
+                                  value,
+                                  message: context.l10n.required,
+                                );
+                                if (requiredError != null) return requiredError;
                                 if (value != _adminPassword.text) {
                                   return context.l10n.passwordMismatch;
                                 }
@@ -405,9 +424,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       ),
     );
   }
-
-  String? _required(String? value) =>
-      (value == null || value.trim().isEmpty) ? context.l10n.required : null;
 
   Widget _visibilityToggle({
     required bool obscure,

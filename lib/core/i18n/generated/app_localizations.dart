@@ -2275,6 +2275,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passwords do not match.'**
   String get passwordMismatch;
+
+  /// No description provided for @invalidUuid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid UUID'**
+  String get invalidUuid;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'app_client_config.dart';
 import 'interceptors.dart';
 import 'secure_storage_service.dart';
 
@@ -38,7 +39,7 @@ final dioProvider = FutureProvider<Dio>((ref) async {
   if (cookieJar != null) {
     dio.interceptors.add(CookieManager(cookieJar));
   }
-  dio.interceptors.add(AuthInterceptor(storage));
+  dio.interceptors.add(AuthInterceptor(storage, appClientId: appClientId));
 
   // Cliente auxiliar para refresh/reintento (sin el interceptor de refresh).
   final refreshClient = Dio(options);

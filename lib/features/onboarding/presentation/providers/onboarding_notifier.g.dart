@@ -45,7 +45,7 @@ final class OnboardingNotifierProvider
 }
 
 String _$onboardingNotifierHash() =>
-    r'36fd04fa08ac9b1f12e69cb6d3f154a9979e07e3';
+    r'b0db327d9b1cac131b2d35d87e1fed4060ab4d85';
 
 /// Estado del registro de empresa y administrador.
 

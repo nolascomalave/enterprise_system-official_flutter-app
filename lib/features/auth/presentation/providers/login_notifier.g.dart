@@ -44,7 +44,7 @@ final class LoginNotifierProvider
   }
 }
 
-String _$loginNotifierHash() => r'54e0b11fbac3366f3c8e277c2d91547ae95ab492';
+String _$loginNotifierHash() => r'f9e1982f4702110ec004bf9a6af7906e2871c79d';
 
 /// Orquesta el flujo de login (credenciales → posible 2FA → sesión).
 

@@ -36,7 +36,7 @@ class LoginNotifier extends _$LoginNotifier {
         ),
       };
     } on ApiException catch (error) {
-      state = LoginState.error(error.message);
+      state = LoginState.error(error.message, fieldErrors: error.details);
     } catch (_) {
       state = const LoginState.error(
         'No se pudo iniciar sesión. Inténtalo de nuevo.',
@@ -67,7 +67,7 @@ class LoginNotifier extends _$LoginNotifier {
       final session = await useCase(tempToken: tempToken, code: code);
       state = LoginState.success(session);
     } on ApiException catch (error) {
-      state = LoginState.error(error.message);
+      state = LoginState.error(error.message, fieldErrors: error.details);
     } catch (_) {
       state = const LoginState.error(
         'No se pudo verificar el código. Inténtalo de nuevo.',

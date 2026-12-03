@@ -38,6 +38,11 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080/api/v1 \
             --dart-define=APP_CLIENT_ID=<uuid-del-client-application>
 ```
 
+`APP_CLIENT_ID` debe ser el **UUID real** de una Client Application registrada
+y permitida para el tenant (no un placeholder). `AuthInterceptor` añade
+automáticamente `X-App-Client-ID` a todas las peticiones; sin él, el
+`RBACMiddleware` responde `400 missing_app_client`.
+
 El menú lateral se carga desde `GET /rbac/my-menu?app_client_id=...`; si el
 backend no responde, se usa un menú de respaldo (modo demo) y se indica
 "Menú offline" con opción de reintentar.

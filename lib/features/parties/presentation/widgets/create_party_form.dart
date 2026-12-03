@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/network/api_exception.dart';
+import '../../../../core/utils/form_submission_error.dart';
+import '../../../../core/utils/validators.dart';
 import '../../../../core/i18n/l10n_ext.dart';
 import '../../domain/entities/party.dart';
 import '../../domain/repositories/parties_repository.dart';
@@ -13,7 +14,8 @@ import '../providers/parties_notifier.dart';
 class CreatePartyForm extends StatefulWidget {
   const CreatePartyForm({super.key, required this.onSubmit});
 
-  final Future<String?> Function(CreatePartyParams params) onSubmit;
+  final Future<FormSubmissionError?> Function(CreatePartyParams params)
+  onSubmit;
 
   @override
   State<CreatePartyForm> createState() => _CreatePartyFormState();
@@ -32,6 +34,7 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
   PartyType _type = PartyType.individual;
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   @override
   void dispose() {
@@ -50,6 +53,7 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
 
     final error = await widget.onSubmit(
@@ -79,7 +83,8 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
     if (!mounted) return;
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error?.message;
+      _fieldErrors = error?.fieldErrors ?? const {};
     });
   }
 
@@ -134,10 +139,12 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
             controller: _displayName,
             enabled: !_saving,
             textInputAction: TextInputAction.next,
-            decoration: InputDecoration(hintText: context.l10n.exampleOrg),
-            validator: (value) => (value == null || value.trim().isEmpty)
-                ? context.l10n.required
-                : null,
+            decoration: InputDecoration(
+              hintText: context.l10n.exampleOrg,
+              errorText: _fieldErrors['display_name'],
+            ),
+            validator: (value) =>
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -156,11 +163,12 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
                         enabled: !_saving,
                         decoration: InputDecoration(
                           hintText: context.l10n.exampleFirstName,
+                          errorText: _fieldErrors['first_name'],
                         ),
-                        validator: (value) =>
-                            (value == null || value.trim().isEmpty)
-                            ? context.l10n.required
-                            : null,
+                        validator: (value) => Validators.required(
+                          value,
+                          message: context.l10n.required,
+                        ),
                       ),
                     ],
                   ),
@@ -178,11 +186,12 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
                         enabled: !_saving,
                         decoration: InputDecoration(
                           hintText: context.l10n.exampleLastName,
+                          errorText: _fieldErrors['last_name'],
                         ),
-                        validator: (value) =>
-                            (value == null || value.trim().isEmpty)
-                            ? context.l10n.required
-                            : null,
+                        validator: (value) => Validators.required(
+                          value,
+                          message: context.l10n.required,
+                        ),
                       ),
                     ],
                   ),
@@ -198,6 +207,7 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
               enabled: !_saving,
               decoration: InputDecoration(
                 hintText: context.l10n.exampleSecondLastName,
+                errorText: _fieldErrors['second_last_name'],
               ),
             ),
           ] else ...[
@@ -209,10 +219,10 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
               enabled: !_saving,
               decoration: InputDecoration(
                 hintText: context.l10n.exampleLegalName,
+                errorText: _fieldErrors['legal_name'],
               ),
-              validator: (value) => (value == null || value.trim().isEmpty)
-                  ? context.l10n.required
-                  : null,
+              validator: (value) =>
+                  Validators.required(value, message: context.l10n.required),
             ),
             const SizedBox(height: 16),
             _Label(context.l10n.taxId),
@@ -221,10 +231,12 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
               key: const Key('tax_id'),
               controller: _taxId,
               enabled: !_saving,
-              decoration: InputDecoration(hintText: context.l10n.exampleTaxId),
-              validator: (value) => (value == null || value.trim().isEmpty)
-                  ? context.l10n.required
-                  : null,
+              decoration: InputDecoration(
+                hintText: context.l10n.exampleTaxId,
+                errorText: _fieldErrors['tax_id'],
+              ),
+              validator: (value) =>
+                  Validators.required(value, message: context.l10n.required),
             ),
             const SizedBox(height: 16),
             _Label(context.l10n.tradeName),
@@ -235,6 +247,7 @@ class _CreatePartyFormState extends State<CreatePartyForm> {
               enabled: !_saving,
               decoration: InputDecoration(
                 hintText: context.l10n.exampleTradeName,
+                errorText: _fieldErrors['trade_name'],
               ),
             ),
           ],
@@ -461,9 +474,10 @@ Future<void> showCreatePartyDialog(BuildContext context, WidgetRef ref) {
                       );
                       return null;
                     } catch (error) {
-                      return error is ApiException
-                          ? error.message
-                          : l10n.couldNotCreateParty;
+                      return FormSubmissionError.from(
+                        error,
+                        l10n.couldNotCreateParty,
+                      );
                     }
                   },
                 ),

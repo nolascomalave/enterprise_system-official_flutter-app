@@ -7,6 +7,7 @@ import '../../../../core/i18n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/i18n/l10n_ext.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/validators.dart';
 import '../providers/login_notifier.dart';
 import '../state/login_error_l10n.dart';
 import '../state/login_state.dart';
@@ -21,6 +22,7 @@ class TwoFactorPage extends ConsumerStatefulWidget {
 }
 
 class _TwoFactorPageState extends ConsumerState<TwoFactorPage> {
+  final _formKey = GlobalKey<FormState>();
   final _codeController = TextEditingController();
 
   @override
@@ -31,6 +33,7 @@ class _TwoFactorPageState extends ConsumerState<TwoFactorPage> {
 
   void _verify() {
     FocusScope.of(context).unfocus();
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     ref
         .read(loginProvider.notifier)
         .verifyTwoFactor(code: _codeController.text.trim());
@@ -126,24 +129,38 @@ class _TwoFactorPageState extends ConsumerState<TwoFactorPage> {
           ] else ...[
             Text(l10n.codeLabel, style: theme.textTheme.labelLarge),
             const SizedBox(height: 8),
-            TextField(
-              controller: _codeController,
-              enabled: !isLoading,
-              autofocus: true,
-              keyboardType: TextInputType.number,
-              textAlign: TextAlign.center,
-              maxLength: 6,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 8,
+            Form(
+              key: _formKey,
+              child: TextFormField(
+                key: const Key('two_factor_code'),
+                controller: _codeController,
+                enabled: !isLoading,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                textAlign: TextAlign.center,
+                maxLength: 6,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 8,
+                ),
+                decoration: InputDecoration(
+                  counterText: '',
+                  hintText: '000000',
+                  errorText: (state is LoginError
+                      ? state.fieldErrors['code'] ??
+                            state.fieldErrors['totp_code']
+                      : null),
+                ),
+                validator: (value) => Validators.minLength(
+                  value,
+                  6,
+                  requiredMessage: l10n.required,
+                  message: l10n.invalidCode,
+                ),
+                onFieldSubmitted: (_) => _verify(),
               ),
-              decoration: const InputDecoration(
-                counterText: '',
-                hintText: '000000',
-              ),
-              onSubmitted: (_) => _verify(),
             ),
             const SizedBox(height: 24),
             GradientButton(

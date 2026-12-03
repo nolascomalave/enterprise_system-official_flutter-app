@@ -5,11 +5,19 @@ import 'package:dio/dio.dart';
 /// Normaliza los `DioException` en un mensaje legible para la UI,
 /// extrayendo `error`/`message` del envelope del backend Go.
 class ApiException implements Exception {
-  const ApiException(this.message, {this.statusCode, this.cause});
+  const ApiException(
+    this.message, {
+    this.statusCode,
+    this.cause,
+    this.details = const {},
+  });
 
   final String message;
   final int? statusCode;
   final Object? cause;
+
+  /// Errores por campo devueltos por el backend (`details`).
+  final Map<String, String> details;
 
   factory ApiException.fromDio(DioException exception) {
     final response = exception.response;
@@ -35,10 +43,24 @@ class ApiException implements Exception {
       _ => 'Ha ocurrido un error inesperado.',
     };
 
+    final details = <String, String>{};
+    if (data is Map) {
+      final rawDetails = data['details'] ?? data['errors'];
+      if (rawDetails is Map) {
+        for (final entry in rawDetails.entries) {
+          final value = entry.value;
+          if (value is String && value.isNotEmpty) {
+            details[entry.key.toString()] = value;
+          }
+        }
+      }
+    }
+
     return ApiException(
       serverMessage ?? fallback,
       statusCode: response?.statusCode,
       cause: exception,
+      details: details,
     );
   }
 

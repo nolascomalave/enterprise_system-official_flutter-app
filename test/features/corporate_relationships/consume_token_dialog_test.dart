@@ -1,5 +1,6 @@
 import 'package:enterprise_app/core/i18n/app_localizations_delegates.dart';
 
+import 'package:enterprise_app/core/utils/form_submission_error.dart';
 import 'package:enterprise_app/features/corporate_relationships/presentation/widgets/relationship_dialogs.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,8 +56,10 @@ void main() {
   ) async {
     await tester.pumpWidget(
       harness(
-        (context) =>
-            ConsumeTokenDialog(onSubmit: (token) async => 'Token inválido'),
+        (context) => ConsumeTokenDialog(
+          onSubmit: (token) async =>
+              const FormSubmissionError('Token inválido'),
+        ),
       ),
     );
     await tester.tap(find.text('open'));

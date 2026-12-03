@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/network/api_exception.dart';
+import '../../../../core/utils/form_submission_error.dart';
+import '../../../../core/utils/validators.dart';
 import '../../../employees/domain/entities/employee.dart' show Employee;
 import '../../../employees/presentation/providers/employees_notifier.dart';
 import '../../../employees/presentation/providers/employees_providers.dart';
@@ -27,7 +29,8 @@ class CreateDepartmentForm extends StatefulWidget {
 
   /// Empleados disponibles como manager (id = party_id).
   final List<({String id, String label})> managers;
-  final Future<String?> Function(CreateDepartmentParams params) onSubmit;
+  final Future<FormSubmissionError?> Function(CreateDepartmentParams params)
+  onSubmit;
   final String? initialParentId;
 
   @override
@@ -44,6 +47,7 @@ class _CreateDepartmentFormState extends State<CreateDepartmentForm> {
   String? _managerId;
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   @override
   void initState() {
@@ -63,6 +67,7 @@ class _CreateDepartmentFormState extends State<CreateDepartmentForm> {
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
 
     final error = await widget.onSubmit(
@@ -78,7 +83,8 @@ class _CreateDepartmentFormState extends State<CreateDepartmentForm> {
     if (!mounted) return;
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error?.message;
+      _fieldErrors = error?.fieldErrors ?? const {};
     });
   }
 
@@ -96,9 +102,12 @@ class _CreateDepartmentFormState extends State<CreateDepartmentForm> {
             key: const Key('dept_name'),
             controller: _nameController,
             enabled: !_saving,
-            decoration: InputDecoration(hintText: context.l10n.deptNameHint),
+            decoration: InputDecoration(
+              hintText: context.l10n.deptNameHint,
+              errorText: _fieldErrors['name'],
+            ),
             validator: (value) =>
-                (value == null || value.trim().isEmpty) ? 'Requerido' : null,
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -108,9 +117,12 @@ class _CreateDepartmentFormState extends State<CreateDepartmentForm> {
             key: const Key('dept_code'),
             controller: _codeController,
             enabled: !_saving,
-            decoration: InputDecoration(hintText: context.l10n.deptCodeHint),
+            decoration: InputDecoration(
+              hintText: context.l10n.deptCodeHint,
+              errorText: _fieldErrors['code'],
+            ),
             validator: (value) =>
-                (value == null || value.trim().isEmpty) ? 'Requerido' : null,
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -373,9 +385,10 @@ Future<void> showCreateDepartmentDialog(
                           );
                           return null;
                         } catch (error) {
-                          return error is ApiException
-                              ? error.message
-                              : l10n.couldNotCreateDepartment;
+                          return FormSubmissionError.from(
+                            error,
+                            l10n.couldNotCreateDepartment,
+                          );
                         }
                       },
                     ),
@@ -402,6 +415,7 @@ Future<void> showCreateCorporateGroupDialog(
   final descriptionController = TextEditingController();
   var saving = false;
   String? error;
+  Map<String, String> fieldErrors = const {};
 
   return showDialog<void>(
     context: context,
@@ -414,6 +428,7 @@ Future<void> showCreateCorporateGroupDialog(
             setState(() {
               saving = true;
               error = null;
+              fieldErrors = const {};
             });
             try {
               await ref
@@ -434,6 +449,9 @@ Future<void> showCreateCorporateGroupDialog(
                 error = e is ApiException
                     ? e.message
                     : l10n.couldNotCreateGroup;
+                fieldErrors = e is ApiException
+                    ? e.details
+                    : const <String, String>{};
               });
             }
           }
@@ -483,11 +501,10 @@ Future<void> showCreateCorporateGroupDialog(
                         enabled: !saving,
                         decoration: InputDecoration(
                           hintText: l10n.groupNameHint,
+                          errorText: fieldErrors['name'],
                         ),
                         validator: (value) =>
-                            (value == null || value.trim().isEmpty)
-                            ? 'Requerido'
-                            : null,
+                            Validators.required(value, message: l10n.required),
                       ),
                       const SizedBox(height: 16),
                       _Label(l10n.descriptionOptional),

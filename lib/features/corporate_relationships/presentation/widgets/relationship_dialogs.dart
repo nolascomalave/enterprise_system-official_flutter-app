@@ -2,7 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/network/api_exception.dart';
+import '../../../../core/utils/form_submission_error.dart';
+import '../../../../core/utils/validators.dart';
 import '../../../../core/i18n/l10n_ext.dart';
 import '../../domain/entities/corporate_relationship.dart';
 import '../providers/relationships_notifier.dart';
@@ -11,16 +12,18 @@ import '../providers/relationships_notifier.dart';
 class NewRelationshipDialog extends StatefulWidget {
   const NewRelationshipDialog({super.key, required this.onSubmit});
 
-  final Future<String?> Function(String holdingTenantId) onSubmit;
+  final Future<FormSubmissionError?> Function(String holdingTenantId) onSubmit;
 
   @override
   State<NewRelationshipDialog> createState() => _NewRelationshipDialogState();
 }
 
 class _NewRelationshipDialogState extends State<NewRelationshipDialog> {
+  final _formKey = GlobalKey<FormState>();
   final _controller = TextEditingController();
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   @override
   void dispose() {
@@ -29,14 +32,12 @@ class _NewRelationshipDialogState extends State<NewRelationshipDialog> {
   }
 
   Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     final id = _controller.text.trim();
-    if (id.isEmpty) {
-      setState(() => _error = context.l10n.holdingIdRequired);
-      return;
-    }
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
     final error = await widget.onSubmit(id);
     if (!mounted) return;
@@ -46,7 +47,8 @@ class _NewRelationshipDialogState extends State<NewRelationshipDialog> {
     }
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error.message;
+      _fieldErrors = error.fieldErrors;
     });
   }
 
@@ -55,54 +57,65 @@ class _NewRelationshipDialogState extends State<NewRelationshipDialog> {
     final theme = Theme.of(context);
     return _DialogShell(
       title: context.l10n.newRelationship,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            context.l10n.newRelationshipHint,
-            style: TextStyle(
-              fontSize: 12.5,
-              height: 1.5,
-              color: theme.textTheme.bodySmall?.color,
-            ),
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            key: const Key('holding_tenant_id'),
-            controller: _controller,
-            enabled: !_saving,
-            decoration: InputDecoration(
-              hintText: context.l10n.holdingTenantIdHint,
-            ),
-            onSubmitted: (_) => _submit(),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 8),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             Text(
-              _error!,
-              style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
-            ),
-          ],
-          const SizedBox(height: 18),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: _saving
-                    ? null
-                    : () => Navigator.of(context).maybePop(),
-                child: Text(context.l10n.cancel),
+              context.l10n.newRelationshipHint,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.5,
+                color: theme.textTheme.bodySmall?.color,
               ),
-              const SizedBox(width: 8),
-              _GradientButton(
-                label: context.l10n.initiateAction,
-                loading: _saving,
-                onPressed: _submit,
+            ),
+            const SizedBox(height: 14),
+            TextFormField(
+              key: const Key('holding_tenant_id'),
+              controller: _controller,
+              enabled: !_saving,
+              decoration: InputDecoration(
+                hintText: context.l10n.holdingTenantIdHint,
+                errorText:
+                    _fieldErrors['holding_tenant_id'] ??
+                    _fieldErrors['holding_id'],
+              ),
+              validator: (value) => Validators.uuid(
+                value,
+                requiredMessage: context.l10n.required,
+                invalidMessage: context.l10n.invalidUuid,
+              ),
+              onFieldSubmitted: (_) => _submit(),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _error!,
+                style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
               ),
             ],
-          ),
-        ],
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: _saving
+                      ? null
+                      : () => Navigator.of(context).maybePop(),
+                  child: Text(context.l10n.cancel),
+                ),
+                const SizedBox(width: 8),
+                _GradientButton(
+                  label: context.l10n.initiateAction,
+                  loading: _saving,
+                  onPressed: _submit,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -187,16 +200,18 @@ class ConsumeTokenDialog extends StatefulWidget {
   const ConsumeTokenDialog({super.key, required this.onSubmit});
 
   /// Devuelve un mensaje de error o `null` si fue exitoso.
-  final Future<String?> Function(String token) onSubmit;
+  final Future<FormSubmissionError?> Function(String token) onSubmit;
 
   @override
   State<ConsumeTokenDialog> createState() => _ConsumeTokenDialogState();
 }
 
 class _ConsumeTokenDialogState extends State<ConsumeTokenDialog> {
+  final _formKey = GlobalKey<FormState>();
   final _controller = TextEditingController();
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   @override
   void dispose() {
@@ -205,14 +220,12 @@ class _ConsumeTokenDialogState extends State<ConsumeTokenDialog> {
   }
 
   Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     final token = _controller.text.trim();
-    if (token.isEmpty) {
-      setState(() => _error = context.l10n.tokenRequired);
-      return;
-    }
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
     final error = await widget.onSubmit(token);
     if (!mounted) return;
@@ -222,7 +235,8 @@ class _ConsumeTokenDialogState extends State<ConsumeTokenDialog> {
     }
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error.message;
+      _fieldErrors = error.fieldErrors;
     });
   }
 
@@ -230,48 +244,56 @@ class _ConsumeTokenDialogState extends State<ConsumeTokenDialog> {
   Widget build(BuildContext context) {
     return _DialogShell(
       title: context.l10n.consumeToken,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            context.l10n.consumeTokenHint,
-            style: const TextStyle(fontSize: 12.5, height: 1.5),
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            key: const Key('consume_token'),
-            controller: _controller,
-            enabled: !_saving,
-            decoration: InputDecoration(hintText: context.l10n.tokenFieldHint),
-            onSubmitted: (_) => _submit(),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 8),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             Text(
-              _error!,
-              style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
+              context.l10n.consumeTokenHint,
+              style: const TextStyle(fontSize: 12.5, height: 1.5),
             ),
-          ],
-          const SizedBox(height: 18),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: _saving
-                    ? null
-                    : () => Navigator.of(context).maybePop(),
-                child: Text(context.l10n.cancel),
+            const SizedBox(height: 14),
+            TextFormField(
+              key: const Key('consume_token'),
+              controller: _controller,
+              enabled: !_saving,
+              decoration: InputDecoration(
+                hintText: context.l10n.tokenFieldHint,
+                errorText: _fieldErrors['token'],
               ),
-              const SizedBox(width: 8),
-              _GradientButton(
-                label: context.l10n.consumeAction,
-                loading: _saving,
-                onPressed: _submit,
+              validator: (value) =>
+                  Validators.required(value, message: context.l10n.required),
+              onFieldSubmitted: (_) => _submit(),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _error!,
+                style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
               ),
             ],
-          ),
-        ],
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: _saving
+                      ? null
+                      : () => Navigator.of(context).maybePop(),
+                  child: Text(context.l10n.cancel),
+                ),
+                const SizedBox(width: 8),
+                _GradientButton(
+                  label: context.l10n.consumeAction,
+                  loading: _saving,
+                  onPressed: _submit,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -290,7 +312,7 @@ class RelationshipReasonDialog extends StatefulWidget {
   final String title;
   final String actionLabel;
   final bool withReason;
-  final Future<String?> Function(String? reason) onSubmit;
+  final Future<FormSubmissionError?> Function(String? reason) onSubmit;
 
   @override
   State<RelationshipReasonDialog> createState() =>
@@ -298,9 +320,11 @@ class RelationshipReasonDialog extends StatefulWidget {
 }
 
 class _RelationshipReasonDialogState extends State<RelationshipReasonDialog> {
+  final _formKey = GlobalKey<FormState>();
   final _controller = TextEditingController();
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   @override
   void dispose() {
@@ -309,9 +333,11 @@ class _RelationshipReasonDialogState extends State<RelationshipReasonDialog> {
   }
 
   Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
     final reason = widget.withReason ? _controller.text.trim() : null;
     final error = await widget.onSubmit(reason);
@@ -322,7 +348,8 @@ class _RelationshipReasonDialogState extends State<RelationshipReasonDialog> {
     }
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error.message;
+      _fieldErrors = error.fieldErrors;
     });
   }
 
@@ -330,50 +357,57 @@ class _RelationshipReasonDialogState extends State<RelationshipReasonDialog> {
   Widget build(BuildContext context) {
     return _DialogShell(
       title: widget.title,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.withReason) ...[
-            Text(
-              context.l10n.reasonOptional,
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w500,
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.withReason) ...[
+              Text(
+                context.l10n.reasonOptional,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-            ),
-            const SizedBox(height: 6),
-            TextField(
-              controller: _controller,
-              enabled: !_saving,
-              decoration: InputDecoration(hintText: context.l10n.reasonHint),
-            ),
-            const SizedBox(height: 8),
-          ],
-          if (_error != null)
-            Text(
-              _error!,
-              style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
-            ),
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: _saving
-                    ? null
-                    : () => Navigator.of(context).maybePop(),
-                child: Text(context.l10n.cancel),
+              const SizedBox(height: 6),
+              TextFormField(
+                controller: _controller,
+                enabled: !_saving,
+                decoration: InputDecoration(
+                  hintText: context.l10n.reasonHint,
+                  errorText: _fieldErrors['reason'],
+                ),
+                onFieldSubmitted: (_) => _submit(),
               ),
-              const SizedBox(width: 8),
-              _GradientButton(
-                label: widget.actionLabel,
-                loading: _saving,
-                onPressed: _submit,
-              ),
+              const SizedBox(height: 8),
             ],
-          ),
-        ],
+            if (_error != null)
+              Text(
+                _error!,
+                style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
+              ),
+            const SizedBox(height: 14),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: _saving
+                      ? null
+                      : () => Navigator.of(context).maybePop(),
+                  child: Text(context.l10n.cancel),
+                ),
+                const SizedBox(width: 8),
+                _GradientButton(
+                  label: widget.actionLabel,
+                  loading: _saving,
+                  onPressed: _submit,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -399,9 +433,7 @@ Future<void> showNewRelationshipDialog(BuildContext context, WidgetRef ref) {
             );
             return null;
           } catch (error) {
-            return error is ApiException
-                ? error.message
-                : l10n.couldNotIssueToken;
+            return FormSubmissionError.from(error, l10n.couldNotIssueToken);
           }
         },
       );
@@ -432,9 +464,7 @@ Future<void> showConsumeTokenDialog(BuildContext context, WidgetRef ref) {
             );
             return null;
           } catch (error) {
-            return error is ApiException
-                ? error.message
-                : l10n.couldNotConsumeToken;
+            return FormSubmissionError.from(error, l10n.couldNotConsumeToken);
           }
         },
       );
@@ -461,7 +491,7 @@ Future<void> showRejectRelationshipDialog(
               .reject(relationshipId, reason: reason);
           return null;
         } catch (error) {
-          return error is ApiException ? error.message : l10n.couldNotReject;
+          return FormSubmissionError.from(error, l10n.couldNotReject);
         }
       },
     ),
@@ -487,7 +517,7 @@ Future<void> showRevokeRelationshipDialog(
               .revoke(relationshipId, reason: reason);
           return null;
         } catch (error) {
-          return error is ApiException ? error.message : l10n.couldNotRevoke;
+          return FormSubmissionError.from(error, l10n.couldNotRevoke);
         }
       },
     ),
@@ -512,7 +542,7 @@ Future<void> showCancelRelationshipDialog(
           await ref.read(relationshipsProvider.notifier).cancel(relationshipId);
           return null;
         } catch (error) {
-          return error is ApiException ? error.message : l10n.couldNotCancel;
+          return FormSubmissionError.from(error, l10n.couldNotCancel);
         }
       },
     ),

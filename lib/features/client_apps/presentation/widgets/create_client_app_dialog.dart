@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/network/api_exception.dart';
+import '../../../../core/utils/validators.dart';
 import '../../../../core/i18n/l10n_ext.dart';
 import '../../domain/entities/client_application.dart';
 import '../providers/client_apps_notifier.dart';
@@ -19,10 +20,12 @@ class CreateClientAppDialog extends StatefulWidget {
 }
 
 class _CreateClientAppDialogState extends State<CreateClientAppDialog> {
+  final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _scopesController = TextEditingController();
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
   ClientApplication? _created;
 
   @override
@@ -39,10 +42,7 @@ class _CreateClientAppDialogState extends State<CreateClientAppDialog> {
       .toList();
 
   Future<void> _submit() async {
-    if (_nameController.text.trim().isEmpty) {
-      setState(() => _error = context.l10n.nameRequired);
-      return;
-    }
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_scopes.isEmpty) {
       setState(() => _error = context.l10n.scopesRequired);
       return;
@@ -50,6 +50,7 @@ class _CreateClientAppDialogState extends State<CreateClientAppDialog> {
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
     try {
       final created = await widget.onCreate(
@@ -68,6 +69,7 @@ class _CreateClientAppDialogState extends State<CreateClientAppDialog> {
         _error = error is ApiException
             ? error.message
             : context.l10n.couldNotCreateApp;
+        _fieldErrors = error is ApiException ? error.details : const {};
       });
     }
   }
@@ -93,121 +95,136 @@ class _CreateClientAppDialogState extends State<CreateClientAppDialog> {
   }
 
   Widget _buildForm(ThemeData theme) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                context.l10n.createApp,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
+    return Form(
+      key: _formKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.createApp,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
+              IconButton(
+                tooltip: context.l10n.close,
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.close_rounded, size: 20),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            context.l10n.appName,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w500,
+              color: theme.textTheme.bodySmall?.color,
             ),
-            IconButton(
-              tooltip: context.l10n.close,
-              onPressed: () => Navigator.of(context).maybePop(),
-              icon: const Icon(Icons.close_rounded, size: 20),
+          ),
+          const SizedBox(height: 6),
+          TextFormField(
+            key: const Key('app_name'),
+            controller: _nameController,
+            enabled: !_saving,
+            decoration: InputDecoration(
+              hintText: context.l10n.appNameHint,
+              errorText: _fieldErrors['name'],
+            ),
+            validator: (value) =>
+                Validators.required(value, message: context.l10n.nameRequired),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            context.l10n.scopes,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w500,
+              color: theme.textTheme.bodySmall?.color,
+            ),
+          ),
+          const SizedBox(height: 6),
+          TextFormField(
+            key: const Key('app_scopes'),
+            controller: _scopesController,
+            enabled: !_saving,
+            decoration: InputDecoration(
+              hintText: 'parties:read, parties:write',
+              errorText: _fieldErrors['scopes'],
+            ),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return context.l10n.scopesRequired;
+              }
+              return null;
+            },
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              _error!,
+              style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
             ),
           ],
-        ),
-        const SizedBox(height: 12),
-        Text(
-          context.l10n.appName,
-          style: TextStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.w500,
-            color: theme.textTheme.bodySmall?.color,
-          ),
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          key: const Key('app_name'),
-          controller: _nameController,
-          enabled: !_saving,
-          decoration: InputDecoration(hintText: context.l10n.appNameHint),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          context.l10n.scopes,
-          style: TextStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.w500,
-            color: theme.textTheme.bodySmall?.color,
-          ),
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          key: const Key('app_scopes'),
-          controller: _scopesController,
-          enabled: !_saving,
-          decoration: const InputDecoration(
-            hintText: 'parties:read, parties:write',
-          ),
-        ),
-        if (_error != null) ...[
-          const SizedBox(height: 10),
-          Text(
-            _error!,
-            style: const TextStyle(fontSize: 12, color: Color(0xFFEF4444)),
-          ),
-        ],
-        const SizedBox(height: 20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            TextButton(
-              onPressed: _saving
-                  ? null
-                  : () => Navigator.of(context).maybePop(),
-              child: Text(context.l10n.cancel),
-            ),
-            const SizedBox(width: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Material(
-                color: Colors.transparent,
-                child: Ink(
-                  height: 42,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: _saving
+                    ? null
+                    : () => Navigator.of(context).maybePop(),
+                child: Text(context.l10n.cancel),
+              ),
+              const SizedBox(width: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Material(
+                  color: Colors.transparent,
+                  child: Ink(
+                    height: 42,
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                      ),
                     ),
-                  ),
-                  child: InkWell(
-                    onTap: _saving ? null : _submit,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Center(
-                        child: _saving
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
+                    child: InkWell(
+                      onTap: _saving ? null : _submit,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Center(
+                          child: _saving
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Text(
+                                  context.l10n.createAction,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                  ),
                                 ),
-                              )
-                            : Text(
-                                context.l10n.createAction,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                ),
-                              ),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 

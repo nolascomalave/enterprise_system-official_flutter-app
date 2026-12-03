@@ -7,23 +7,18 @@ import '../dto/user_preferences_dto.dart';
 
 /// Implementación contra la API Go.
 ///
-/// Ambos endpoints requieren el header `X-App-Client-ID`.
+/// El header `X-App-Client-ID` lo añade `AuthInterceptor` globalmente.
 class PreferencesRepositoryImpl implements PreferencesRepository {
-  PreferencesRepositoryImpl(this._dio, this._appClientId);
+  PreferencesRepositoryImpl(this._dio);
 
   final Dio _dio;
-  final String _appClientId;
 
   static const String _path = '/users/me/preferences';
-
-  Options get _options => Options(
-        headers: {'X-App-Client-ID': _appClientId},
-      );
 
   @override
   Future<UserPreferences> fetch() async {
     try {
-      final response = await _dio.get<Map<String, dynamic>>(_path, options: _options);
+      final response = await _dio.get<Map<String, dynamic>>(_path);
       return _parse(response.data);
     } on DioException catch (error) {
       throw _toApiException(error);
@@ -36,7 +31,6 @@ class PreferencesRepositoryImpl implements PreferencesRepository {
       final response = await _dio.put<Map<String, dynamic>>(
         _path,
         data: UserPreferencesDto(preferences: preferences).toJson(),
-        options: _options,
       );
       // Si el backend no devuelve body (204), aplicamos lo enviado.
       if (response.data == null) {

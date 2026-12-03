@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/network/api_exception.dart';
+import '../../../../core/utils/form_submission_error.dart';
+import '../../../../core/utils/validators.dart';
 import '../../../parties/domain/entities/party.dart';
 import '../../../../core/i18n/l10n_ext.dart';
 import '../../domain/entities/employee.dart';
@@ -39,7 +40,8 @@ class CreateEmployeeForm extends StatefulWidget {
   final List<Department> departments;
 
   /// Devuelve un mensaje de error o `null` si el guardado fue exitoso.
-  final Future<String?> Function(CreateEmployeeParams params) onSubmit;
+  final Future<FormSubmissionError?> Function(CreateEmployeeParams params)
+  onSubmit;
 
   @override
   State<CreateEmployeeForm> createState() => _CreateEmployeeFormState();
@@ -56,6 +58,7 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
   EmployeeStatus _status = EmployeeStatus.active;
   bool _saving = false;
   String? _error;
+  Map<String, String> _fieldErrors = const {};
 
   @override
   void dispose() {
@@ -82,6 +85,7 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
     setState(() {
       _saving = true;
       _error = null;
+      _fieldErrors = const {};
     });
 
     final error = await widget.onSubmit(
@@ -98,7 +102,8 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
     if (!mounted) return;
     setState(() {
       _saving = false;
-      _error = error;
+      _error = error?.message;
+      _fieldErrors = error?.fieldErrors ?? const {};
     });
   }
 
@@ -115,7 +120,10 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
           DropdownButtonFormField<String>(
             key: const Key('employee_party'),
             isExpanded: true,
-            decoration: InputDecoration(hintText: context.l10n.selectPerson),
+            decoration: InputDecoration(
+              hintText: context.l10n.selectPerson,
+              errorText: _fieldErrors['party_id'],
+            ),
             items: [
               for (final party in widget.parties)
                 DropdownMenuItem(
@@ -126,7 +134,8 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
             onChanged: _saving
                 ? null
                 : (value) => setState(() => _partyId = value),
-            validator: (value) => value == null ? context.l10n.required : null,
+            validator: (value) =>
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -136,10 +145,12 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
             key: const Key('employee_code'),
             controller: _codeController,
             enabled: !_saving,
-            decoration: const InputDecoration(hintText: 'EMP-0001'),
-            validator: (value) => (value == null || value.trim().isEmpty)
-                ? context.l10n.required
-                : null,
+            decoration: InputDecoration(
+              hintText: 'EMP-0001',
+              errorText: _fieldErrors['employee_code'],
+            ),
+            validator: (value) =>
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -148,7 +159,10 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
           DropdownButtonFormField<String>(
             key: const Key('employee_job'),
             isExpanded: true,
-            decoration: InputDecoration(hintText: context.l10n.selectJob),
+            decoration: InputDecoration(
+              hintText: context.l10n.selectJob,
+              errorText: _fieldErrors['job_id'],
+            ),
             items: [
               for (final job in widget.jobs)
                 DropdownMenuItem(value: job.id, child: Text(job.title)),
@@ -156,7 +170,8 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
             onChanged: _saving
                 ? null
                 : (value) => setState(() => _jobId = value),
-            validator: (value) => value == null ? context.l10n.required : null,
+            validator: (value) =>
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -167,6 +182,7 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
             isExpanded: true,
             decoration: InputDecoration(
               hintText: context.l10n.selectDepartment,
+              errorText: _fieldErrors['department_id'],
             ),
             items: [
               for (final department in widget.departments)
@@ -178,7 +194,8 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
             onChanged: _saving
                 ? null
                 : (value) => setState(() => _departmentId = value),
-            validator: (value) => value == null ? context.l10n.required : null,
+            validator: (value) =>
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -190,12 +207,13 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
             readOnly: true,
             enabled: !_saving,
             onTap: _pickDate,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: 'YYYY-MM-DD',
-              suffixIcon: Icon(Icons.calendar_today_outlined, size: 18),
+              errorText: _fieldErrors['hire_date'],
+              suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
             ),
             validator: (value) =>
-                (value == null || value.isEmpty) ? context.l10n.required : null,
+                Validators.required(value, message: context.l10n.required),
           ),
           const SizedBox(height: 16),
 
@@ -405,9 +423,10 @@ Future<void> showCreateEmployeeDialog(BuildContext context, WidgetRef ref) {
                       );
                       return null;
                     } catch (error) {
-                      return error is ApiException
-                          ? error.message
-                          : l10n.couldNotCreateEmployee;
+                      return FormSubmissionError.from(
+                        error,
+                        l10n.couldNotCreateEmployee,
+                      );
                     }
                   },
                 );

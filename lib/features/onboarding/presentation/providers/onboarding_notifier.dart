@@ -26,9 +26,13 @@ class OnboardingNotifier extends _$OnboardingNotifier {
         message: error.message,
         conflictField: error.field,
         conflict: true,
+        fieldErrors: error.details,
       );
     } on ApiException catch (error) {
-      state = OnboardingState.error(message: error.message);
+      state = OnboardingState.error(
+        message: error.message,
+        fieldErrors: error.details,
+      );
     } catch (_) {
       state = const OnboardingState.error();
     }

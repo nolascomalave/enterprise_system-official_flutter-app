@@ -18,5 +18,6 @@ sealed class OnboardingState with _$OnboardingState {
     String? message,
     OnboardingConflictField? conflictField,
     @Default(false) bool conflict,
+    @Default(<String, String>{}) Map<String, String> fieldErrors,
   }) = OnboardingError;
 }

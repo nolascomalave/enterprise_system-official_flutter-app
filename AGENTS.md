@@ -41,7 +41,7 @@
 ## 5. Red y Seguridad
 - **Cliente HTTP**: `dio`.
 - **Interceptores**:
-  - `AuthInterceptor`: Añade `Authorization: Bearer <token>` y `Accept-Language`.
+  - `AuthInterceptor`: Añade `Authorization: Bearer <token>`, `Accept-Language` y `X-App-Client-ID` (UUID real de `APP_CLIENT_ID`; nunca vacío ni placeholder).
   - `TokenRefreshInterceptor`: Maneja el 401 y refresca el token silenciosamente usando la cookie HttpOnly.
 - **Persistencia Segura**: Los tokens se guardan en `flutter_secure_storage`.
 - **Preferencias**: El tema y el idioma se obtienen de `GET /users/me/preferences` y se aplican globalmente usando Riverpod.
@@ -53,7 +53,15 @@
 - ✅ **SIEMPRE** escribe tests unitarios para los Casos de Uso y Repositorios.
 - ✅ **SIEMPRE** maneja los estados `loading`, `data` y `error` en la UI.
 
-## 7. Comandos de Utilidad
+## 7. Validación de Formularios
+- **Patrón obligatorio**: cada formulario usa `Form` con `GlobalKey<FormState>` y `TextFormField` con `validator`.
+- **Validadores compartidos**: usa `Validators` de `lib/core/utils/validators.dart` (`required`, `email`, `minLength`, `uuid`) y pasa los mensajes localizados.
+- **Submit**: siempre ejecuta `_formKey.currentState!.validate()` antes de llamar a la API. Si falla, no se envía la petición.
+- **Errores del backend**: `ApiException.details` conserva el mapa `campo → mensaje` de los 400. Muestra cada detalle bajo su `TextFormField` con `setState`/`errorText`; usa un mensaje general si no hay campo identificable.
+- **Errores de submit**: los callbacks de formulario devuelven `FormSubmissionError` (`core/utils/form_submission_error.dart`), que transporta mensaje general y errores por campo.
+- **Cobertura mínima**: test del formulario (validación local, payload y mapeo de `details`) además de los tests del notifier/repositorio.
+
+## 8. Comandos de Utilidad
 - Generar código: `dart run build_runner build --delete-conflicting-outputs`
 - Ejecutar app con variables: `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080/api/v1 --dart-define=APP_CLIENT_ID=<uuid>`
 - Correr tests: `flutter test`

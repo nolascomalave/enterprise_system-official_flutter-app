@@ -1,18 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../network/app_client_config.dart';
 import '../network/dio_client.dart';
 import 'data/menu_repository.dart';
 
-/// Client application UUID usado por `/rbac/my-menu`.
-///
-/// Configurable en build/run:
-/// `flutter run --dart-define=APP_CLIENT_ID=<uuid>`
-const String defaultAppClientId = String.fromEnvironment(
-  'APP_CLIENT_ID',
-  defaultValue: 'first-party-app',
-);
-
-final appClientIdProvider = Provider<String>((ref) => defaultAppClientId);
+/// Client application UUID usado por `/rbac/my-menu` y el header global.
+final appClientIdProvider = Provider<String>((ref) => appClientId);
 
 final menuRepositoryProvider = FutureProvider<MenuRepository>((ref) async {
   final dio = await ref.watch(dioProvider.future);

@@ -1152,4 +1152,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get passwordMismatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get invalidUuid => 'UUID inválido';
 }
