@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RecentPartyDto {
 
- String? get id;@JsonKey(name: 'display_name') String? get displayName;@JsonKey(name: 'party_type') String? get partyType;@JsonKey(name: 'record_status') String? get recordStatus;@JsonKey(name: 'created_at') String? get createdAt;@JsonKey(name: 'updated_at') String? get updatedAt;
+ String? get id;@JsonKey(name: 'name') String? get displayName;@JsonKey(name: 'party_type') String? get partyType;@JsonKey(name: 'record_status') String? get recordStatus;@JsonKey(name: 'created_at') String? get createdAt;@JsonKey(name: 'updated_at') String? get updatedAt;
 /// Create a copy of RecentPartyDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $RecentPartyDtoCopyWith<$Res>  {
   factory $RecentPartyDtoCopyWith(RecentPartyDto value, $Res Function(RecentPartyDto) _then) = _$RecentPartyDtoCopyWithImpl;
 @useResult
 $Res call({
- String? id,@JsonKey(name: 'display_name') String? displayName,@JsonKey(name: 'party_type') String? partyType,@JsonKey(name: 'record_status') String? recordStatus,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
+ String? id,@JsonKey(name: 'name') String? displayName,@JsonKey(name: 'party_type') String? partyType,@JsonKey(name: 'record_status') String? recordStatus,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
 });
 
 
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id, @JsonKey(name: 'display_name')  String? displayName, @JsonKey(name: 'party_type')  String? partyType, @JsonKey(name: 'record_status')  String? recordStatus, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id, @JsonKey(name: 'name')  String? displayName, @JsonKey(name: 'party_type')  String? partyType, @JsonKey(name: 'record_status')  String? recordStatus, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RecentPartyDto() when $default != null:
 return $default(_that.id,_that.displayName,_that.partyType,_that.recordStatus,_that.createdAt,_that.updatedAt);case _:
@@ -185,7 +185,7 @@ return $default(_that.id,_that.displayName,_that.partyType,_that.recordStatus,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id, @JsonKey(name: 'display_name')  String? displayName, @JsonKey(name: 'party_type')  String? partyType, @JsonKey(name: 'record_status')  String? recordStatus, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id, @JsonKey(name: 'name')  String? displayName, @JsonKey(name: 'party_type')  String? partyType, @JsonKey(name: 'record_status')  String? recordStatus, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _RecentPartyDto():
 return $default(_that.id,_that.displayName,_that.partyType,_that.recordStatus,_that.createdAt,_that.updatedAt);case _:
@@ -205,7 +205,7 @@ return $default(_that.id,_that.displayName,_that.partyType,_that.recordStatus,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id, @JsonKey(name: 'display_name')  String? displayName, @JsonKey(name: 'party_type')  String? partyType, @JsonKey(name: 'record_status')  String? recordStatus, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id, @JsonKey(name: 'name')  String? displayName, @JsonKey(name: 'party_type')  String? partyType, @JsonKey(name: 'record_status')  String? recordStatus, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _RecentPartyDto() when $default != null:
 return $default(_that.id,_that.displayName,_that.partyType,_that.recordStatus,_that.createdAt,_that.updatedAt);case _:
@@ -220,11 +220,11 @@ return $default(_that.id,_that.displayName,_that.partyType,_that.recordStatus,_t
 @JsonSerializable()
 
 class _RecentPartyDto implements RecentPartyDto {
-  const _RecentPartyDto({this.id, @JsonKey(name: 'display_name') this.displayName, @JsonKey(name: 'party_type') this.partyType, @JsonKey(name: 'record_status') this.recordStatus, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
+  const _RecentPartyDto({this.id, @JsonKey(name: 'name') this.displayName, @JsonKey(name: 'party_type') this.partyType, @JsonKey(name: 'record_status') this.recordStatus, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
   factory _RecentPartyDto.fromJson(Map<String, dynamic> json) => _$RecentPartyDtoFromJson(json);
 
 @override final  String? id;
-@override@JsonKey(name: 'display_name') final  String? displayName;
+@override@JsonKey(name: 'name') final  String? displayName;
 @override@JsonKey(name: 'party_type') final  String? partyType;
 @override@JsonKey(name: 'record_status') final  String? recordStatus;
 @override@JsonKey(name: 'created_at') final  String? createdAt;
@@ -265,7 +265,7 @@ abstract mixin class _$RecentPartyDtoCopyWith<$Res> implements $RecentPartyDtoCo
   factory _$RecentPartyDtoCopyWith(_RecentPartyDto value, $Res Function(_RecentPartyDto) _then) = __$RecentPartyDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String? id,@JsonKey(name: 'display_name') String? displayName,@JsonKey(name: 'party_type') String? partyType,@JsonKey(name: 'record_status') String? recordStatus,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
+ String? id,@JsonKey(name: 'name') String? displayName,@JsonKey(name: 'party_type') String? partyType,@JsonKey(name: 'record_status') String? recordStatus,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
 });
 
 

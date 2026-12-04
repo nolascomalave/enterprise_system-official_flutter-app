@@ -118,7 +118,12 @@ class PartyRepositoryImpl implements PartiesRepository {
     );
 
     try {
-      await _dio.put<void>('/parties/$partyId', data: request.toJson());
+      // El backend devuelve la party actualizada en el envelope `data`;
+      // tipar la respuesta como void provoca un error de conversión.
+      await _dio.put<Map<String, dynamic>>(
+        '/parties/$partyId',
+        data: request.toJson(),
+      );
     } on DioException catch (error) {
       throw _toApiException(error);
     }

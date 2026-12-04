@@ -124,7 +124,7 @@ void main() {
     expect(container.read(logoutProvider), isA<AsyncData<void>>());
   });
 
-  test('invalida la caché de Parties al cerrar sesión', () async {
+  test('no dispara refetch de Parties al cerrar sesión', () async {
     final parties = FakePartiesRepository();
     final local = ProviderContainer(
       overrides: [
@@ -145,7 +145,8 @@ void main() {
     await local.read(logoutProvider.notifier).logout();
     await local.read(partiesProvider.future);
 
-    expect(parties.fetchCalls, 2);
+    // Tras storage.clear() un refetch enviaría peticiones sin token.
+    expect(parties.fetchCalls, 1);
   });
 
   test(

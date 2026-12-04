@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:enterprise_app/features/dashboard/data/dto/dashboard_summary_dto.dart';
 import 'package:enterprise_app/features/dashboard/domain/entities/dashboard_summary.dart';
 import 'package:enterprise_app/features/dashboard/domain/repositories/dashboard_repository.dart';
 import 'package:enterprise_app/features/dashboard/presentation/providers/dashboard_notifier.dart';
@@ -61,7 +62,29 @@ void main() {
     expect(data.totalEmployees, 86);
     expect(data.totalDepartments, 12);
     expect(data.recentParties.single.displayName, 'Juan Pérez');
-    expect(container.read(dashboardProvider), isA<AsyncData<DashboardSummary>>());
+    expect(
+      container.read(dashboardProvider),
+      isA<AsyncData<DashboardSummary>>(),
+    );
     expect(repository.calls, 1);
+  });
+
+  test('mapea el campo name de recent_parties a displayName', () {
+    final dto = DashboardSummaryDto.fromJson({
+      'total_parties': 1,
+      'total_employees': 0,
+      'total_departments': 0,
+      'recent_parties': [
+        {
+          'id': 'p1',
+          'name': 'Juan Pérez',
+          'party_type': 'INDIVIDUAL',
+          'created_at': '2026-12-04T00:00:00Z',
+        },
+      ],
+    });
+
+    expect(dto.recentParties.single.displayName, 'Juan Pérez');
+    expect(dto.toEntity().recentParties.single.displayName, 'Juan Pérez');
   });
 }

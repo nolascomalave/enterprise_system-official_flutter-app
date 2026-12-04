@@ -6,6 +6,7 @@ import '../../features/auth/presentation/providers/logout_notifier.dart';
 import '../../features/notifications/presentation/widgets/notification_bell.dart';
 import '../i18n/l10n_ext.dart';
 import '../router/app_router.dart';
+import '../router/branch_routes.dart';
 import 'layout.dart';
 
 /// Barra superior global del shell con notificaciones y cierre de sesión.
@@ -133,6 +134,24 @@ class AppTopBar extends ConsumerWidget {
               ),
               const SizedBox(width: 10),
             ],
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF121212) : Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(color: theme.colorScheme.outline),
+              ),
+              child: IconButton(
+                key: const Key('settings_button'),
+                tooltip: context.l10n.settingsTitle,
+                padding: EdgeInsets.zero,
+                visualDensity: VisualDensity.compact,
+                onPressed: () => context.go(BranchRoutes.settings),
+                icon: const Icon(Icons.settings_outlined, size: 18),
+              ),
+            ),
+            const SizedBox(width: 8),
             const NotificationBell(),
             const SizedBox(width: 8),
             Container(

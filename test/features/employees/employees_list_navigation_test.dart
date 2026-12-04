@@ -65,6 +65,14 @@ class FakeOrgStructureRepository implements OrgStructureRepository {
   ];
 
   @override
+  Future<List<JobFamily>> getJobFamilies() async => const [
+    JobFamily(id: 'f1', name: 'Engineering'),
+  ];
+
+  @override
+  Future<Job> createJob(CreateJobParams params) => throw UnimplementedError();
+
+  @override
   Future<List<Department>> getDepartments() async => const [
     Department(id: 'd1', name: 'Tecnología'),
   ];

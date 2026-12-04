@@ -19,8 +19,9 @@ class PartiesNotifier extends _$PartiesNotifier {
   Future<Party> createParty(CreatePartyParams params) async {
     final useCase = await ref.read(createPartyUseCaseProvider.future);
     final party = await useCase(params);
+    // La lista se refresca en segundo plano; un fallo de refresco no debe
+    // ocultar que la creación ya se completó.
     ref.invalidateSelf();
-    await future;
     return party;
   }
 

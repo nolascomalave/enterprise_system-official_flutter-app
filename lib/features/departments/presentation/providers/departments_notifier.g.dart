@@ -37,7 +37,7 @@ final class DepartmentsNotifierProvider
 }
 
 String _$departmentsNotifierHash() =>
-    r'bf532638c19da8a23728a43b44fe3f883f9da8b6';
+    r'e1d060f1e7cab051b2eeb8e67df2ef6e0426fdee';
 
 /// Lista plana de departamentos (el árbol se deriva con buildDepartmentTree).
 

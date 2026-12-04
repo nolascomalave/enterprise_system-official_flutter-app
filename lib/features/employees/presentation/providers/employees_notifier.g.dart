@@ -36,7 +36,7 @@ final class EmployeesNotifierProvider
   EmployeesNotifier create() => EmployeesNotifier();
 }
 
-String _$employeesNotifierHash() => r'31a6f417bf932bb9a20587dca272c22b3c8088e6';
+String _$employeesNotifierHash() => r'a23383d2ed7a8fa9a84c8ea735f175702881056a';
 
 /// Lista de empleados + creación (refresca al crear).
 

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/network/api_exception.dart';
 import '../../../../core/utils/form_submission_error.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/i18n/l10n_ext.dart';
@@ -433,6 +434,11 @@ Future<void> showNewRelationshipDialog(BuildContext context, WidgetRef ref) {
             );
             return null;
           } catch (error) {
+            if (error is ApiException &&
+                (error.statusCode == 409 ||
+                    error.message.toLowerCase().contains('conflict'))) {
+              return FormSubmissionError(l10n.relationshipAlreadyExists);
+            }
             return FormSubmissionError.from(error, l10n.couldNotIssueToken);
           }
         },

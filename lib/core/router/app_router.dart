@@ -10,6 +10,7 @@ import '../../features/departments/presentation/pages/department_detail_page.dar
 import '../../features/departments/presentation/pages/departments_page.dart';
 import '../../features/employees/presentation/pages/employee_detail_page.dart';
 import '../../features/employees/presentation/pages/employees_list_page.dart';
+import '../../features/jobs/presentation/pages/jobs_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/parties/presentation/pages/parties_list_page.dart';
 import '../../features/parties/presentation/pages/party_detail_page.dart';
@@ -151,6 +152,15 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: BranchRoutes.settings,
                 name: 'settings',
                 builder: (context, state) => const SettingsPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: BranchRoutes.jobs,
+                name: 'jobs',
+                builder: (context, state) => const JobsPage(),
               ),
             ],
           ),

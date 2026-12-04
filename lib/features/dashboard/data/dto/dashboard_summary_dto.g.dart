@@ -9,7 +9,7 @@ part of 'dashboard_summary_dto.dart';
 _RecentPartyDto _$RecentPartyDtoFromJson(Map<String, dynamic> json) =>
     _RecentPartyDto(
       id: json['id'] as String?,
-      displayName: json['display_name'] as String?,
+      displayName: json['name'] as String?,
       partyType: json['party_type'] as String?,
       recordStatus: json['record_status'] as String?,
       createdAt: json['created_at'] as String?,
@@ -19,7 +19,7 @@ _RecentPartyDto _$RecentPartyDtoFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$RecentPartyDtoToJson(_RecentPartyDto instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'display_name': instance.displayName,
+      'name': instance.displayName,
       'party_type': instance.partyType,
       'record_status': instance.recordStatus,
       'created_at': instance.createdAt,

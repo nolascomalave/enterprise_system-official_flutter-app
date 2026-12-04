@@ -66,4 +66,51 @@ void main() {
       expect(canceled.tokenEmittedAt, '2026-02-01T11:00:00Z');
     },
   );
+
+  test('POST /tenant-relationships/initiate envía relationship_type', () async {
+    final adapter = MockAdapter((options, body) async {
+      expect(options.method, 'POST');
+      expect(options.path, '/tenant-relationships/initiate');
+      expect(body, contains('"holding_tenant_id":"h1"'));
+      expect(body, contains('"relationship_type":"SUBSIDIARY_OF"'));
+      return jsonResponse({
+        'data': {'id': 'r1', 'status': 'PENDING'},
+      }, statusCode: 201);
+    });
+    final dio = Dio(BaseOptions(baseUrl: 'http://test.local/api/v1'))
+      ..httpClientAdapter = adapter;
+    final repository = RelationshipsRepositoryImpl(dio);
+
+    await repository.initiate(holdingTenantId: 'h1');
+  });
+
+  test('emit-token lee invite_code y consume-token lo envía', () async {
+    var call = 0;
+    final adapter = MockAdapter((options, body) async {
+      call++;
+      if (call == 1) {
+        expect(options.path, '/tenant-relationships/r1/emit-token');
+        return jsonResponse({
+          'data': {
+            'invite_code': 'invite-123',
+            'expires_at': '2026-12-05T00:00:00Z',
+          },
+        });
+      }
+      expect(options.path, '/tenant-relationships/consume-token');
+      expect(body, contains('"invite_code":"invite-123"'));
+      return jsonResponse({
+        'data': {'id': 'r1', 'status': 'APPROVED'},
+      });
+    });
+    final dio = Dio(BaseOptions(baseUrl: 'http://test.local/api/v1'))
+      ..httpClientAdapter = adapter;
+    final repository = RelationshipsRepositoryImpl(dio);
+
+    final token = await repository.emitToken('r1');
+    expect(token.token, 'invite-123');
+    expect(token.expiresAt, '2026-12-05T00:00:00Z');
+
+    await repository.consumeToken('invite-123');
+  });
 }

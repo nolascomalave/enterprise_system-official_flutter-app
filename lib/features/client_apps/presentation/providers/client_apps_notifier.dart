@@ -20,8 +20,8 @@ class ClientAppsNotifier extends _$ClientAppsNotifier {
   }) async {
     final useCase = await ref.read(createClientAppUseCaseProvider.future);
     final created = await useCase(name: name, scopes: scopes);
+    // La lista se refresca en segundo plano; el alta ya fue exitosa.
     ref.invalidateSelf();
-    await future;
     return created;
   }
 

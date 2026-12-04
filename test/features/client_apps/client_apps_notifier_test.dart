@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 class FakeClientAppsRepository implements ClientAppsRepository {
   FakeClientAppsRepository({List<ClientApplication>? initial})
-      : apps = [...?initial];
+    : apps = [...?initial];
 
   final List<ClientApplication> apps;
   int fetchCalls = 0;
@@ -84,8 +84,7 @@ void main() {
     expect(repository.fetchCalls, 1);
   });
 
-  test('crea una aplicación, devuelve el secret y refresca la lista',
-      () async {
+  test('crea una aplicación, devuelve el secret y refresca la lista', () async {
     await container.read(clientAppsProvider.future);
 
     final notifier = container.read(clientAppsProvider.notifier);
@@ -97,9 +96,10 @@ void main() {
     expect(created.clientSecret, 'secret-1');
     expect(created.name, 'Nueva integración');
     expect(repository.createCalls, 1);
-    expect(repository.fetchCalls, 2);
 
+    // El refresco de la lista es asíncrono; el alta no debe esperar por él.
     final state = await container.read(clientAppsProvider.future);
+    expect(repository.fetchCalls, 2);
     expect(state, hasLength(3));
     expect(state.last.name, 'Nueva integración');
   });

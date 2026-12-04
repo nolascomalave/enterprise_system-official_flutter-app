@@ -7,6 +7,8 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app_client_config.dart';
 import 'interceptors.dart';
+import 'platform_http_client_adapter_io.dart'
+    if (dart.library.html) 'platform_http_client_adapter_web.dart';
 import 'secure_storage_service.dart';
 
 /// URL base del backend. Sobrescribible en build/run:
@@ -36,6 +38,7 @@ final dioProvider = FutureProvider<Dio>((ref) async {
   );
 
   final dio = Dio(options);
+  configureHttpClientAdapter(dio);
   if (cookieJar != null) {
     dio.interceptors.add(CookieManager(cookieJar));
   }
@@ -43,6 +46,7 @@ final dioProvider = FutureProvider<Dio>((ref) async {
 
   // Cliente auxiliar para refresh/reintento (sin el interceptor de refresh).
   final refreshClient = Dio(options);
+  configureHttpClientAdapter(refreshClient);
   if (cookieJar != null) {
     refreshClient.interceptors.add(CookieManager(cookieJar));
   }

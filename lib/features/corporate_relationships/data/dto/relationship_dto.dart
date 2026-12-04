@@ -44,6 +44,9 @@ abstract class InitiateRelationshipRequestDto
     with _$InitiateRelationshipRequestDto {
   const factory InitiateRelationshipRequestDto({
     @JsonKey(name: 'holding_tenant_id') required String holdingTenantId,
+    @JsonKey(name: 'relationship_type')
+    @Default('SUBSIDIARY_OF')
+    String relationshipType,
   }) = _InitiateRelationshipRequestDto;
 
   factory InitiateRelationshipRequestDto.fromJson(Map<String, dynamic> json) =>
@@ -54,7 +57,7 @@ abstract class InitiateRelationshipRequestDto
 @freezed
 abstract class EmitInviteTokenResponseDto with _$EmitInviteTokenResponseDto {
   const factory EmitInviteTokenResponseDto({
-    String? token,
+    @JsonKey(name: 'invite_code') String? inviteCode,
     @JsonKey(name: 'expires_at') String? expiresAt,
   }) = _EmitInviteTokenResponseDto;
 
@@ -66,8 +69,9 @@ abstract class EmitInviteTokenResponseDto with _$EmitInviteTokenResponseDto {
 @freezed
 abstract class ConsumeInviteTokenRequestDto
     with _$ConsumeInviteTokenRequestDto {
-  const factory ConsumeInviteTokenRequestDto({required String token}) =
-      _ConsumeInviteTokenRequestDto;
+  const factory ConsumeInviteTokenRequestDto({
+    @JsonKey(name: 'invite_code') required String inviteCode,
+  }) = _ConsumeInviteTokenRequestDto;
 
   factory ConsumeInviteTokenRequestDto.fromJson(Map<String, dynamic> json) =>
       _$ConsumeInviteTokenRequestDtoFromJson(json);

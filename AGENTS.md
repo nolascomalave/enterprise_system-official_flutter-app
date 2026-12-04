@@ -43,6 +43,7 @@
 - **Interceptores**:
   - `AuthInterceptor`: Añade `Authorization: Bearer <token>`, `Accept-Language` y `X-App-Client-ID` (UUID real de `APP_CLIENT_ID`; nunca vacío ni placeholder).
   - `TokenRefreshInterceptor`: Maneja el 401 y refresca el token silenciosamente usando la cookie HttpOnly.
+- **Cookies en Web**: `BrowserHttpClientAdapter.withCredentials = true` en el `Dio` principal y en el cliente de refresh. Sin esto el navegador no persiste ni envía la cookie HttpOnly cross-origin.
 - **Persistencia Segura**: Los tokens se guardan en `flutter_secure_storage`.
 - **Preferencias**: El tema y el idioma se obtienen de `GET /users/me/preferences` y se aplican globalmente usando Riverpod.
 

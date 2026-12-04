@@ -39,6 +39,24 @@ class GetJobsUseCase {
   Future<List<Job>> call() => _repository.getJobs();
 }
 
+/// Caso de uso: listar familias de puestos.
+class GetJobFamiliesUseCase {
+  const GetJobFamiliesUseCase(this._repository);
+
+  final OrgStructureRepository _repository;
+
+  Future<List<JobFamily>> call() => _repository.getJobFamilies();
+}
+
+/// Caso de uso: crear un puesto.
+class CreateJobUseCase {
+  const CreateJobUseCase(this._repository);
+
+  final OrgStructureRepository _repository;
+
+  Future<Job> call(CreateJobParams params) => _repository.createJob(params);
+}
+
 /// Caso de uso: listar departamentos.
 class GetDepartmentsUseCase {
   const GetDepartmentsUseCase(this._repository);

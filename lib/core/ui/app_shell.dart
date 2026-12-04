@@ -83,16 +83,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                     child: MediaQuery.removePadding(
                       context: context,
                       removeTop: true,
-                      child: Stack(
-                        children: [
-                          Positioned.fill(child: widget.navigationShell),
-                          Positioned(
-                            right: 24,
-                            bottom: 24,
-                            child: AskAiButton(),
-                          ),
-                        ],
-                      ),
+                      child: widget.navigationShell,
                     ),
                   ),
                 ],
@@ -129,7 +120,6 @@ class _AppShellState extends ConsumerState<AppShell> {
                       ),
                     ),
                   ),
-                  Positioned(right: 20, bottom: 100, child: AskAiButton()),
                 ],
               ),
             ),

@@ -1,0 +1,37 @@
+- generic [ref=f1e3]:
+  - generic:
+    - generic:
+      - button "Submit"
+      - textbox "nombre@empresa.com": diag-ui-f97570@example.com
+    - generic:
+      - button "Submit"
+      - textbox "••••••••": Diag-UI-2026!
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic [ref=f1e43]: Enterprise App
+            - generic [ref=f1e44]: Diseñado para operar al nivel de tu ambición.
+            - generic [ref=f1e45]: Profundidad de datos empresarial con una experiencia que se siente inevitable.
+            - generic [ref=f1e46]: PARTIES
+            - generic [ref=f1e47]: DISPONIBILIDAD
+            - generic [ref=f1e48]: "1.248"
+            - generic [ref=f1e49]: 99,99%
+            - group:
+              - generic:
+                - generic [ref=f1e50]: Enterprise App
+                - generic [ref=f1e51]: Bienvenido de nuevo
+                - generic [ref=f1e52]: Inicia sesión para acceder a tu espacio de trabajo
+                - generic [ref=f1e53]: Correo electrónico
+                - textbox "nombre@empresa.com" [ref=f1e55]: diag-ui-f97570@example.com
+                - generic [ref=f1e56]: Contraseña
+                - button "¿Olvidaste tu contraseña?" [ref=f1e57]
+                - generic [ref=f1e58]:
+                  - textbox "••••••••" [ref=f1e59]: Diag-UI-2026!
+                  - button "Contraseña" [ref=f1e60]
+                - generic [ref=f1e61]: Organización
+                - textbox [active] [ref=f1e67]: 01a24140-10d8-7aaa-9670-d2f3c897ffd0
+                - button "Iniciar sesión" [ref=f1e64]
+                - button "Registrar nueva empresa" [ref=f1e65]
+            - generic [ref=f1e66]: © 2026 Enterprise App · V5

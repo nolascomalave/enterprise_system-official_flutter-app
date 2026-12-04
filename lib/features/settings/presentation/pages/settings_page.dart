@@ -315,6 +315,9 @@ class _ClientAppsCard extends ConsumerWidget {
         ? AppColors.darkTextSecondary
         : AppColors.lightTextSecondary;
     final appsAsync = ref.watch(clientAppsProvider);
+    final appsError = appsAsync.error;
+    final isForbidden =
+        appsError is ApiException && appsError.statusCode == 403;
 
     return Container(
       decoration: BoxDecoration(
@@ -366,46 +369,48 @@ class _ClientAppsCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: Ink(
-                      height: 38,
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [AppColors.indigo, AppColors.violet],
+                if (!isForbidden) ...[
+                  const SizedBox(width: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Ink(
+                        height: 38,
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [AppColors.indigo, AppColors.violet],
+                          ),
                         ),
-                      ),
-                      child: InkWell(
-                        onTap: () => showCreateClientAppDialog(context, ref),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.add_rounded,
-                                size: 16,
-                                color: Colors.white,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                context.l10n.createApp,
-                                style: const TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w600,
+                        child: InkWell(
+                          onTap: () => showCreateClientAppDialog(context, ref),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.add_rounded,
+                                  size: 16,
                                   color: Colors.white,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 6),
+                                Text(
+                                  context.l10n.createApp,
+                                  style: const TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
@@ -420,20 +425,27 @@ class _ClientAppsCard extends ConsumerWidget {
                   SkeletonBox(height: 56, borderRadius: 12),
                 ],
               ),
-              error: (error, _) => Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      context.l10n.appsError,
-                      style: TextStyle(fontSize: 13, color: secondary),
+              error: (error, _) {
+                final forbidden =
+                    error is ApiException && error.statusCode == 403;
+                return Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        forbidden
+                            ? context.l10n.appsForbidden
+                            : context.l10n.appsError,
+                        style: TextStyle(fontSize: 13, color: secondary),
+                      ),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: () => ref.invalidate(clientAppsProvider),
-                    child: Text(context.l10n.retry),
-                  ),
-                ],
-              ),
+                    if (!forbidden)
+                      TextButton(
+                        onPressed: () => ref.invalidate(clientAppsProvider),
+                        child: Text(context.l10n.retry),
+                      ),
+                  ],
+                );
+              },
               data: (apps) {
                 if (apps.isEmpty) {
                   return Text(

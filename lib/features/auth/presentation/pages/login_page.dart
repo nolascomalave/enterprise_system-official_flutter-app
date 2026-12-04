@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,8 +57,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     ref.listen<LoginState>(loginProvider, (previous, next) {
       if (next is LoginSuccess) {
+        // Limpia el campo y el contexto de autofill antes de salir: de lo
+        // contrario el password puede quedar en el DOM del dashboard.
+        _passwordController.clear();
+        if (kIsWeb) {
+          TextInput.finishAutofillContext();
+        }
+        FocusManager.instance.primaryFocus?.unfocus();
         context.go(AppRoutes.dashboard);
       } else if (next is LoginRequiresTwoFactor) {
+        _passwordController.clear();
+        FocusManager.instance.primaryFocus?.unfocus();
         context.go(AppRoutes.twoFactor);
       }
     });

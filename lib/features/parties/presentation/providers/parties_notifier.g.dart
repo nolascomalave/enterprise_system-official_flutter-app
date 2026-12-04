@@ -36,7 +36,7 @@ final class PartiesNotifierProvider
   PartiesNotifier create() => PartiesNotifier();
 }
 
-String _$partiesNotifierHash() => r'96bf731b8d915bbf070f8ec3970985510f503cd0';
+String _$partiesNotifierHash() => r'ec6b60baa7404b7f3ab05d9427314652aa78f7ce';
 
 /// Lista de parties + creación (refresca al crear).
 

@@ -26,8 +26,8 @@ class DepartmentsNotifier extends _$DepartmentsNotifier {
   Future<Department> createDepartment(CreateDepartmentParams params) async {
     final useCase = await ref.read(createDepartmentUseCaseProvider.future);
     final department = await useCase(params);
+    // El refresco del árbol es asíncrono y no debe ocultar el éxito.
     ref.invalidateSelf();
-    await future;
     return department;
   }
 

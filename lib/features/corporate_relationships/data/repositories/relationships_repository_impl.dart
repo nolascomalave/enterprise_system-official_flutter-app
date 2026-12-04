@@ -39,7 +39,8 @@ class RelationshipsRepositoryImpl implements RelationshipsRepository {
   @override
   Future<void> initiate({required String holdingTenantId}) async {
     try {
-      await _dio.post<void>(
+      // El backend responde 201 con el envelope de la relación.
+      await _dio.post<Map<String, dynamic>>(
         '$_base/initiate',
         data: InitiateRelationshipRequestDto(holdingTenantId: holdingTenantId)
             .toJson(),
@@ -59,7 +60,7 @@ class RelationshipsRepositoryImpl implements RelationshipsRepository {
       final dto = data is Map
           ? EmitInviteTokenResponseDto.fromJson(Map<String, dynamic>.from(data))
           : null;
-      final token = dto?.token;
+      final token = dto?.inviteCode;
       if (token == null || token.isEmpty) {
         throw const ApiException(
           'El servidor no devolvió el token de invitación.',
@@ -74,9 +75,9 @@ class RelationshipsRepositoryImpl implements RelationshipsRepository {
   @override
   Future<void> consumeToken(String token) async {
     try {
-      await _dio.post<void>(
+      await _dio.post<Map<String, dynamic>>(
         '$_base/consume-token',
-        data: ConsumeInviteTokenRequestDto(token: token).toJson(),
+        data: ConsumeInviteTokenRequestDto(inviteCode: token).toJson(),
       );
     } on DioException catch (error) {
       throw _toApiException(error);
@@ -103,7 +104,7 @@ class RelationshipsRepositoryImpl implements RelationshipsRepository {
       final body = reason == null || reason.isEmpty
           ? null
           : RelationshipReasonRequestDto(reason: reason).toJson();
-      await _dio.post<void>('$_base/$path', data: body);
+      await _dio.post<Map<String, dynamic>>('$_base/$path', data: body);
     } on DioException catch (error) {
       throw _toApiException(error);
     }

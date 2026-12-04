@@ -1,0 +1,31 @@
+- generic [ref=f1e3]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic [ref=f1e43]:
+              - generic [active]: Enterprise App
+            - generic [ref=f1e44]: Diseñado para operar al nivel de tu ambición.
+            - generic [ref=f1e45]: Profundidad de datos empresarial con una experiencia que se siente inevitable.
+            - generic [ref=f1e46]: PARTIES
+            - generic [ref=f1e47]: DISPONIBILIDAD
+            - generic [ref=f1e48]: "1.248"
+            - generic [ref=f1e49]: 99,99%
+            - group:
+              - generic:
+                - generic [ref=f1e50]: Enterprise App
+                - generic [ref=f1e51]: Bienvenido de nuevo
+                - generic [ref=f1e52]: Inicia sesión para acceder a tu espacio de trabajo
+                - generic [ref=f1e53]: Correo electrónico
+                - textbox "nombre@empresa.com" [ref=f1e55]
+                - generic [ref=f1e56]: Contraseña
+                - button "¿Olvidaste tu contraseña?" [ref=f1e57]
+                - generic [ref=f1e58]:
+                  - textbox "••••••••" [ref=f1e59]
+                  - button "Contraseña" [ref=f1e60]
+                - generic [ref=f1e61]: Organización
+                - textbox "UUID de la organización" [ref=f1e63]
+                - button "Iniciar sesión" [ref=f1e64]
+                - button "Registrar nueva empresa" [ref=f1e65]
+            - generic [ref=f1e66]: © 2026 Enterprise App · V5

@@ -43,10 +43,21 @@ final createEmployeeUseCaseProvider = FutureProvider<CreateEmployeeUseCase>((
   return CreateEmployeeUseCase(repository);
 });
 
-/// Puestos disponibles (dropdown del formulario).
+/// Puestos disponibles (dropdown del formulario y pantalla de puestos).
 final jobsProvider = FutureProvider<List<Job>>((ref) async {
   final repository = await ref.watch(orgStructureRepositoryProvider.future);
   return GetJobsUseCase(repository)();
+});
+
+/// Familias de puestos para crear un puesto.
+final jobFamiliesProvider = FutureProvider<List<JobFamily>>((ref) async {
+  final repository = await ref.watch(orgStructureRepositoryProvider.future);
+  return GetJobFamiliesUseCase(repository)();
+});
+
+final createJobUseCaseProvider = FutureProvider<CreateJobUseCase>((ref) async {
+  final repository = await ref.watch(orgStructureRepositoryProvider.future);
+  return CreateJobUseCase(repository);
 });
 
 /// Departamentos disponibles (dropdown del formulario).

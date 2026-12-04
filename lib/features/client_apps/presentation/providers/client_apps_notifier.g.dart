@@ -38,7 +38,7 @@ final class ClientAppsNotifierProvider
 }
 
 String _$clientAppsNotifierHash() =>
-    r'3bdfad0ab4e7801f7d3f26630d321f0d43de6085';
+    r'fc3708a158365045dfe3d7707b9aee6842829997';
 
 /// Lista de aplicaciones cliente + creación con refresco.
 

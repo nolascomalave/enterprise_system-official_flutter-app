@@ -16,7 +16,11 @@ class RelationshipsNotifier extends _$RelationshipsNotifier {
 
   Future<void> _refresh() async {
     ref.invalidateSelf();
-    await future;
+    // La acción ya se completó; esperamos el refresco para que la lista
+    // refleje el nuevo estado, pero un fallo de refresco no la invalida.
+    try {
+      await future;
+    } catch (_) {}
   }
 
   Future<void> initiate({required String holdingTenantId}) async {
@@ -55,5 +59,8 @@ class RelationshipsNotifier extends _$RelationshipsNotifier {
     await _refresh();
   }
 
-  Future<void> refresh() => _refresh();
+  Future<void> refresh() async {
+    ref.invalidateSelf();
+    await future;
+  }
 }

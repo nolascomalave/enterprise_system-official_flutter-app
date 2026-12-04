@@ -22,5 +22,29 @@ abstract class JobDto with _$JobDto {
 }
 
 extension JobDtoMapper on JobDto {
-  Job toEntity() => Job(id: id ?? '', title: title ?? '—', code: code ?? '');
+  Job toEntity() => Job(
+    id: id ?? '',
+    title: title ?? '—',
+    code: code ?? '',
+    jobFamilyId: jobFamilyId,
+    description: description,
+    minSalary: minSalary,
+    maxSalary: maxSalary,
+  );
+}
+
+/// Body de `POST /jobs`.
+@freezed
+abstract class CreateJobRequestDto with _$CreateJobRequestDto {
+  const factory CreateJobRequestDto({
+    @JsonKey(name: 'job_family_id') required String jobFamilyId,
+    required String title,
+    required String code,
+    String? description,
+    @JsonKey(name: 'min_salary', includeIfNull: false) String? minSalary,
+    @JsonKey(name: 'max_salary', includeIfNull: false) String? maxSalary,
+  }) = _CreateJobRequestDto;
+
+  factory CreateJobRequestDto.fromJson(Map<String, dynamic> json) =>
+      _$CreateJobRequestDtoFromJson(json);
 }

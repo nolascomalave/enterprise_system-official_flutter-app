@@ -1,0 +1,48 @@
+- generic [ref=e5]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - generic:
+                - button "Volver a iniciar sesión" [ref=e35]
+                - generic [ref=e36]: Enterprise App
+                - generic [ref=e37]: Registra tu empresa
+                - generic [ref=e38]: Crea tu espacio de trabajo y tu cuenta de administrador.
+                - generic [ref=e39]: Datos de la empresa
+                - generic [ref=e40]: Datos del administrador
+                - generic [ref=e41]: Nombre de la empresa
+                - generic [ref=e42]: Nombre
+                - generic [ref=e43]: Apellido
+                - generic [ref=e50]: Tax ID
+                - textbox [ref=e70]: Diagnostic Browser Co
+                - generic [ref=e46]:
+                  - textbox "Ana" [invalid] [ref=e47]: Browser
+                  - generic [ref=e72]: Requerido
+                - generic [ref=e48]:
+                  - textbox "García" [invalid] [ref=e49]: Tester
+                  - generic [ref=e73]: Requerido
+                - generic [ref=e56]: Slug
+                - generic [ref=e52]:
+                  - textbox "B12345678" [invalid] [ref=e53]: B-DIAG-2026
+                  - generic [ref=e74]: Requerido
+                - generic [ref=e51]: Correo electrónico
+                - generic [ref=e54]:
+                  - textbox "nombre@empresa.com" [invalid] [ref=e55]: browser.tester.20261204@example.com
+                  - generic [ref=e75]: Requerido
+                - generic [ref=e58]:
+                  - textbox [ref=e71]: diagnostic-browser-co
+                  - generic [ref=e60]: Identificador URL. Puedes editar el valor generado.
+                - generic [ref=e57]: Contraseña
+                - generic [ref=e62]:
+                  - textbox "••••••••" [invalid] [ref=e63]: Supersecret-2026
+                  - button [ref=e64]
+                  - generic [ref=e76]: Requerido
+                - generic [ref=e61]: Confirmar contraseña
+                - generic [ref=e65]:
+                  - textbox "••••••••" [invalid] [ref=e66]
+                  - button [ref=e67]
+                  - generic [ref=e77]: Requerido
+                - button "Crear empresa" [active] [ref=e68]
+                - button "Volver a iniciar sesión" [ref=e69]

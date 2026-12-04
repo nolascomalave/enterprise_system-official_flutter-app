@@ -37,7 +37,7 @@ final class UpdatePartyNotifierProvider
 }
 
 String _$updatePartyNotifierHash() =>
-    r'30e431584dfe409ffe5bea1e78d764d2640849e0';
+    r'ab6e85e40d3165d7d2c74aeda07f66871a70b30f';
 
 /// Acción de actualización de Party; refresca detalle y lista.
 

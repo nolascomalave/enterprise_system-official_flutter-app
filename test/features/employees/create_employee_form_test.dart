@@ -124,11 +124,10 @@ void main() {
     expect(captured!.jobId, 'j1');
     expect(captured!.departmentId, 'd1');
     expect(captured!.status, EmployeeStatus.active);
-    expect(
-      RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(captured!.hireDate),
-      isTrue,
-      reason: 'hire_date debe tener formato YYYY-MM-DD (${captured!.hireDate})',
-    );
-    expect(captured!.hireDate.endsWith('-15'), isTrue);
+    final hireDate = DateTime.tryParse(captured!.hireDate);
+    expect(hireDate, isNotNull, reason: 'hire_date debe ser RFC3339');
+    expect(hireDate!.isUtc, isTrue);
+    expect(hireDate.day, 15);
+    expect(captured!.hireDate.endsWith('T00:00:00.000Z'), isTrue);
   });
 }

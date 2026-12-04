@@ -260,7 +260,9 @@ class _EmploymentTab extends StatelessWidget {
             const SizedBox(height: 12),
             _InfoRow(
               label: context.l10n.hireDate,
-              value: hireDate.isEmpty ? context.l10n.notAvailable : hireDate,
+              value: hireDate.isEmpty
+                  ? context.l10n.notAvailable
+                  : _formatHireDate(hireDate),
             ),
             const SizedBox(height: 12),
             _InfoRow(
@@ -529,6 +531,16 @@ class _ContactsSkeleton extends StatelessWidget {
           const SkeletonBox(height: 58, borderRadius: 12),
     );
   }
+}
+
+String _formatHireDate(String value) {
+  final parsed = DateTime.tryParse(value);
+  if (parsed == null) return value;
+  final date = parsed.toUtc();
+  final year = date.year.toString().padLeft(4, '0');
+  final month = date.month.toString().padLeft(2, '0');
+  final day = date.day.toString().padLeft(2, '0');
+  return '$year-$month-$day';
 }
 
 Party? _findParty(List<Party> parties, String id) {

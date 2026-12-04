@@ -10,7 +10,8 @@ part 'dashboard_summary_dto.g.dart';
 abstract class RecentPartyDto with _$RecentPartyDto {
   const factory RecentPartyDto({
     String? id,
-    @JsonKey(name: 'display_name') String? displayName,
+    // El backend llama `name` a este campo en /dashboard/summary.
+    @JsonKey(name: 'name') String? displayName,
     @JsonKey(name: 'party_type') String? partyType,
     @JsonKey(name: 'record_status') String? recordStatus,
     @JsonKey(name: 'created_at') String? createdAt,

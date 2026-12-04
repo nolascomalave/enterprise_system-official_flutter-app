@@ -37,7 +37,7 @@ final class MergePartiesNotifierProvider
 }
 
 String _$mergePartiesNotifierHash() =>
-    r'73b209e31d59a8a62d25b0abae7769f49d2ff0cd';
+    r'9aa7b5c80d6cb48762aee445a15fc567ac5cb7d6';
 
 /// Acción de fusión (Golden Record) + refresco de la lista de parties.
 

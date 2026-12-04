@@ -18,8 +18,8 @@ class EmployeesNotifier extends _$EmployeesNotifier {
   Future<Employee> createEmployee(CreateEmployeeParams params) async {
     final useCase = await ref.read(createEmployeeUseCaseProvider.future);
     final employee = await useCase(params);
+    // El refresco de la lista es asíncrono y no debe ocultar el éxito.
     ref.invalidateSelf();
-    await future;
     return employee;
   }
 

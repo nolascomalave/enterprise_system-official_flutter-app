@@ -163,6 +163,53 @@ void main() {
       expect(jobs.last.code, 'ANL');
     });
 
+    test('GET /job-families mapea familias', () async {
+      adapter = MockAdapter((options, body) async {
+        expect(options.path, '/job-families');
+        return jsonResponse({
+          'data': [
+            {'id': 'f1', 'name': 'Engineering & Operations', 'code': 'ENG_OPS'},
+          ],
+        });
+      });
+
+      final repository = OrgStructureRepositoryImpl(buildDio());
+      final families = await repository.getJobFamilies();
+
+      expect(families, hasLength(1));
+      expect(families.single.name, 'Engineering & Operations');
+      expect(families.single.code, 'ENG_OPS');
+    });
+
+    test('POST /jobs envía snake_case y mapea el puesto', () async {
+      adapter = MockAdapter((options, body) async {
+        expect(options.method, 'POST');
+        expect(options.path, '/jobs');
+        return jsonResponse({
+          'data': {
+            'id': 'j3',
+            'job_family_id': 'f1',
+            'title': 'QA Engineer',
+            'code': 'QA-ENG',
+          },
+        }, statusCode: 201);
+      });
+
+      final repository = OrgStructureRepositoryImpl(buildDio());
+      final job = await repository.createJob(
+        const CreateJobParams(
+          jobFamilyId: 'f1',
+          title: 'QA Engineer',
+          code: 'QA-ENG',
+        ),
+      );
+
+      expect(job.id, 'j3');
+      expect(job.jobFamilyId, 'f1');
+      expect(adapter.lastBody, contains('"job_family_id":"f1"'));
+      expect(adapter.lastBody, contains('"title":"QA Engineer"'));
+    });
+
     test('GET /departments mapea departamentos', () async {
       adapter = MockAdapter((options, body) async {
         expect(options.path, '/departments');

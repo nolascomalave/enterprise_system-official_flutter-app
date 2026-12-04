@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../i18n/l10n_ext.dart';
 import '../menu/models/menu_tree.dart';
-import '../theme/app_colors.dart';
 import 'sidebar_menu_item.dart';
 
 /// Bottom nav flotante (píldora) para móvil.
@@ -240,60 +239,4 @@ Future<void> showMobileMenuSheet(
       );
     },
   );
-}
-
-/// FAB "Ask AI" con gradiente y resplandor.
-class AskAiButton extends StatelessWidget {
-  const AskAiButton({super.key, this.onTap});
-
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap:
-            onTap ??
-            () => ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(context.l10n.askAiSoon))),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            gradient: const LinearGradient(
-              colors: [AppColors.indigo, AppColors.violet],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.indigo.withValues(alpha: 0.4),
-                blurRadius: 20,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.auto_awesome_rounded,
-                size: 18,
-                color: Colors.white,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                context.l10n.askAi,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }

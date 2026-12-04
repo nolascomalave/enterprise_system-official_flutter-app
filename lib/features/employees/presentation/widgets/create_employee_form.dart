@@ -10,13 +10,17 @@ import '../../domain/repositories/employees_repository.dart';
 import '../providers/employees_notifier.dart';
 import '../providers/employees_providers.dart';
 
-/// Formato `YYYY-MM-DD` requerido por el backend.
+/// Formato `YYYY-MM-DD` para mostrar en el formulario.
 String formatIsoDate(DateTime date) {
   final year = date.year.toString().padLeft(4, '0');
   final month = date.month.toString().padLeft(2, '0');
   final day = date.day.toString().padLeft(2, '0');
   return '$year-$month-$day';
 }
+
+/// El backend tipa `hire_date` como `time.Time` y exige RFC3339.
+String formatApiDate(DateTime date) =>
+    DateTime.utc(date.year, date.month, date.day).toIso8601String();
 
 /// Formulario de alta de empleado (modal V5).
 String _employeeStatusLabel(BuildContext context, EmployeeStatus status) =>
@@ -55,6 +59,7 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
   String? _partyId;
   String? _jobId;
   String? _departmentId;
+  DateTime? _hireDate;
   EmployeeStatus _status = EmployeeStatus.active;
   bool _saving = false;
   String? _error;
@@ -76,12 +81,22 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
       lastDate: DateTime(now.year + 1, 12, 31),
     );
     if (picked != null) {
-      setState(() => _hireDateController.text = formatIsoDate(picked));
+      setState(() {
+        _hireDate = picked;
+        _hireDateController.text = formatIsoDate(picked);
+      });
     }
   }
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    final hireDate = _hireDate;
+    if (hireDate == null) {
+      setState(() {
+        _fieldErrors = {'hire_date': context.l10n.required};
+      });
+      return;
+    }
     setState(() {
       _saving = true;
       _error = null;
@@ -92,7 +107,7 @@ class _CreateEmployeeFormState extends State<CreateEmployeeForm> {
       CreateEmployeeParams(
         partyId: _partyId!,
         employeeCode: _codeController.text.trim(),
-        hireDate: _hireDateController.text,
+        hireDate: formatApiDate(hireDate),
         jobId: _jobId!,
         departmentId: _departmentId!,
         status: _status,

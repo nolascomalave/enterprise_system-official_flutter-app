@@ -7,6 +7,7 @@ import '../../domain/repositories/employees_repository.dart';
 import '../dto/department_dto.dart';
 import '../dto/employee_dto.dart';
 import '../dto/job_dto.dart';
+import '../dto/job_family_dto.dart';
 
 /// Implementación de empleados contra la API Go.
 class EmployeeRepositoryImpl implements EmployeesRepository {
@@ -115,6 +116,56 @@ class OrgStructureRepositoryImpl implements OrgStructureRepository {
                 JobDto.fromJson(Map<String, dynamic>.from(json)).toEntity(),
           )
           .toList();
+    } on DioException catch (error) {
+      throw _toApiException(error);
+    }
+  }
+
+  @override
+  Future<List<JobFamily>> getJobFamilies() async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>('/job-families');
+      final data = response.data?['data'];
+      if (data is! List) {
+        throw const ApiException(
+          'Respuesta de familias de puestos inválida del servidor.',
+        );
+      }
+      return data
+          .whereType<Map>()
+          .map(
+            (json) =>
+                JobFamilyDto.fromJson(Map<String, dynamic>.from(json))
+                    .toEntity(),
+          )
+          .toList();
+    } on DioException catch (error) {
+      throw _toApiException(error);
+    }
+  }
+
+  @override
+  Future<Job> createJob(CreateJobParams params) async {
+    final request = CreateJobRequestDto(
+      jobFamilyId: params.jobFamilyId,
+      title: params.title,
+      code: params.code,
+      description: params.description,
+      minSalary: params.minSalary,
+      maxSalary: params.maxSalary,
+    );
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/jobs',
+        data: request.toJson(),
+      );
+      final data = response.data?['data'];
+      if (data is! Map) {
+        throw const ApiException(
+          'Respuesta de creación de puesto inválida del servidor.',
+        );
+      }
+      return JobDto.fromJson(Map<String, dynamic>.from(data)).toEntity();
     } on DioException catch (error) {
       throw _toApiException(error);
     }

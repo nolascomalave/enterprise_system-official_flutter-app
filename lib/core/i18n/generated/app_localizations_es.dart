@@ -126,12 +126,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get collapseMenu => 'Colapsar menú';
 
   @override
-  String get askAi => 'Ask AI';
-
-  @override
-  String get askAiSoon => 'Ask AI — próximamente';
-
-  @override
   String get navHome => 'Inicio';
 
   @override
@@ -351,6 +345,45 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get jobTitle => 'Puesto';
+
+  @override
+  String get jobsTitle => 'Puestos';
+
+  @override
+  String get jobsSubtitle => 'Catálogo de puestos de la organización';
+
+  @override
+  String get newJob => 'Nuevo Puesto';
+
+  @override
+  String get jobsEmpty => 'Aún no hay puestos';
+
+  @override
+  String get jobsError => 'No se pudieron cargar los puestos';
+
+  @override
+  String get jobCreated => 'Puesto creado correctamente';
+
+  @override
+  String get createJobTitle => 'Nuevo Puesto';
+
+  @override
+  String get jobFamily => 'Familia de puestos';
+
+  @override
+  String get jobCode => 'Código';
+
+  @override
+  String get minSalary => 'Salario mínimo';
+
+  @override
+  String get maxSalary => 'Salario máximo';
+
+  @override
+  String get selectJobFamily => 'Selecciona una familia';
+
+  @override
+  String get couldNotCreateJob => 'No se pudo crear el puesto';
 
   @override
   String get departmentLabel => 'Departamento';
@@ -642,6 +675,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appsError => 'No se pudieron cargar las aplicaciones';
 
   @override
+  String get appsForbidden =>
+      'No tienes permisos para gestionar las aplicaciones cliente.';
+
+  @override
   String get appActive => 'Activa';
 
   @override
@@ -822,6 +859,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get couldNotIssueToken => 'No se pudo emitir el token.';
+
+  @override
+  String get relationshipAlreadyExists =>
+      'Ya existe una relación con este holding.';
 
   @override
   String get couldNotReject => 'No se pudo rechazar.';

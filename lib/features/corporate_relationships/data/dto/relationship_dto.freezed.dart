@@ -352,7 +352,7 @@ as String?,
 /// @nodoc
 mixin _$InitiateRelationshipRequestDto {
 
-@JsonKey(name: 'holding_tenant_id') String get holdingTenantId;
+@JsonKey(name: 'holding_tenant_id') String get holdingTenantId;@JsonKey(name: 'relationship_type') String get relationshipType;
 /// Create a copy of InitiateRelationshipRequestDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -366,20 +366,20 @@ $InitiateRelationshipRequestDtoCopyWith<InitiateRelationshipRequestDto> get copy
 @override
 bool operator ==(Object other) {
   final _this = this as InitiateRelationshipRequestDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InitiateRelationshipRequestDto&&(identical(other.holdingTenantId, _this.holdingTenantId) || other.holdingTenantId == _this.holdingTenantId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InitiateRelationshipRequestDto&&(identical(other.holdingTenantId, _this.holdingTenantId) || other.holdingTenantId == _this.holdingTenantId)&&(identical(other.relationshipType, _this.relationshipType) || other.relationshipType == _this.relationshipType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as InitiateRelationshipRequestDto;
-  return Object.hash(runtimeType,_this.holdingTenantId);
+  return Object.hash(runtimeType,_this.holdingTenantId,_this.relationshipType);
 }
 
 @override
 String toString() {
   final _this = this as InitiateRelationshipRequestDto;
-  return 'InitiateRelationshipRequestDto(holdingTenantId: ${_this.holdingTenantId})';
+  return 'InitiateRelationshipRequestDto(holdingTenantId: ${_this.holdingTenantId}, relationshipType: ${_this.relationshipType})';
 }
 
 
@@ -390,7 +390,7 @@ abstract mixin class $InitiateRelationshipRequestDtoCopyWith<$Res>  {
   factory $InitiateRelationshipRequestDtoCopyWith(InitiateRelationshipRequestDto value, $Res Function(InitiateRelationshipRequestDto) _then) = _$InitiateRelationshipRequestDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'holding_tenant_id') String holdingTenantId
+@JsonKey(name: 'holding_tenant_id') String holdingTenantId,@JsonKey(name: 'relationship_type') String relationshipType
 });
 
 
@@ -407,9 +407,10 @@ class _$InitiateRelationshipRequestDtoCopyWithImpl<$Res>
 
 /// Create a copy of InitiateRelationshipRequestDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? holdingTenantId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? holdingTenantId = null,Object? relationshipType = null,}) {
   return _then(InitiateRelationshipRequestDto(
 holdingTenantId: null == holdingTenantId ? _self.holdingTenantId : holdingTenantId // ignore: cast_nullable_to_non_nullable
+as String,relationshipType: null == relationshipType ? _self.relationshipType : relationshipType // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -495,10 +496,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'holding_tenant_id')  String holdingTenantId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'holding_tenant_id')  String holdingTenantId, @JsonKey(name: 'relationship_type')  String relationshipType)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InitiateRelationshipRequestDto() when $default != null:
-return $default(_that.holdingTenantId);case _:
+return $default(_that.holdingTenantId,_that.relationshipType);case _:
   return orElse();
 
 }
@@ -516,10 +517,10 @@ return $default(_that.holdingTenantId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'holding_tenant_id')  String holdingTenantId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'holding_tenant_id')  String holdingTenantId, @JsonKey(name: 'relationship_type')  String relationshipType)  $default,) {final _that = this;
 switch (_that) {
 case _InitiateRelationshipRequestDto():
-return $default(_that.holdingTenantId);case _:
+return $default(_that.holdingTenantId,_that.relationshipType);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -536,10 +537,10 @@ return $default(_that.holdingTenantId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'holding_tenant_id')  String holdingTenantId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'holding_tenant_id')  String holdingTenantId, @JsonKey(name: 'relationship_type')  String relationshipType)?  $default,) {final _that = this;
 switch (_that) {
 case _InitiateRelationshipRequestDto() when $default != null:
-return $default(_that.holdingTenantId);case _:
+return $default(_that.holdingTenantId,_that.relationshipType);case _:
   return null;
 
 }
@@ -551,10 +552,11 @@ return $default(_that.holdingTenantId);case _:
 @JsonSerializable()
 
 class _InitiateRelationshipRequestDto implements InitiateRelationshipRequestDto {
-  const _InitiateRelationshipRequestDto({@JsonKey(name: 'holding_tenant_id') required this.holdingTenantId});
+  const _InitiateRelationshipRequestDto({@JsonKey(name: 'holding_tenant_id') required this.holdingTenantId, @JsonKey(name: 'relationship_type') this.relationshipType = 'SUBSIDIARY_OF'});
   factory _InitiateRelationshipRequestDto.fromJson(Map<String, dynamic> json) => _$InitiateRelationshipRequestDtoFromJson(json);
 
 @override@JsonKey(name: 'holding_tenant_id') final  String holdingTenantId;
+@override@JsonKey(name: 'relationship_type') final  String relationshipType;
 
 /// Create a copy of InitiateRelationshipRequestDto
 /// with the given fields replaced by the non-null parameter values.
@@ -569,18 +571,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InitiateRelationshipRequestDto&&(identical(other.holdingTenantId, holdingTenantId) || other.holdingTenantId == holdingTenantId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InitiateRelationshipRequestDto&&(identical(other.holdingTenantId, holdingTenantId) || other.holdingTenantId == holdingTenantId)&&(identical(other.relationshipType, relationshipType) || other.relationshipType == relationshipType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,holdingTenantId);
+    return Object.hash(runtimeType,holdingTenantId,relationshipType);
 }
 
 @override
 String toString() {
-    return 'InitiateRelationshipRequestDto(holdingTenantId: $holdingTenantId)';
+    return 'InitiateRelationshipRequestDto(holdingTenantId: $holdingTenantId, relationshipType: $relationshipType)';
 }
 
 
@@ -591,7 +593,7 @@ abstract mixin class _$InitiateRelationshipRequestDtoCopyWith<$Res> implements $
   factory _$InitiateRelationshipRequestDtoCopyWith(_InitiateRelationshipRequestDto value, $Res Function(_InitiateRelationshipRequestDto) _then) = __$InitiateRelationshipRequestDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'holding_tenant_id') String holdingTenantId
+@JsonKey(name: 'holding_tenant_id') String holdingTenantId,@JsonKey(name: 'relationship_type') String relationshipType
 });
 
 
@@ -608,9 +610,10 @@ class __$InitiateRelationshipRequestDtoCopyWithImpl<$Res>
 
 /// Create a copy of InitiateRelationshipRequestDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? holdingTenantId = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? holdingTenantId = null,Object? relationshipType = null,}) {
   return _then(_InitiateRelationshipRequestDto(
 holdingTenantId: null == holdingTenantId ? _self.holdingTenantId : holdingTenantId // ignore: cast_nullable_to_non_nullable
+as String,relationshipType: null == relationshipType ? _self.relationshipType : relationshipType // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -622,7 +625,7 @@ as String,
 /// @nodoc
 mixin _$EmitInviteTokenResponseDto {
 
- String? get token;@JsonKey(name: 'expires_at') String? get expiresAt;
+@JsonKey(name: 'invite_code') String? get inviteCode;@JsonKey(name: 'expires_at') String? get expiresAt;
 /// Create a copy of EmitInviteTokenResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -636,20 +639,20 @@ $EmitInviteTokenResponseDtoCopyWith<EmitInviteTokenResponseDto> get copyWith => 
 @override
 bool operator ==(Object other) {
   final _this = this as EmitInviteTokenResponseDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmitInviteTokenResponseDto&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmitInviteTokenResponseDto&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EmitInviteTokenResponseDto;
-  return Object.hash(runtimeType,_this.token,_this.expiresAt);
+  return Object.hash(runtimeType,_this.inviteCode,_this.expiresAt);
 }
 
 @override
 String toString() {
   final _this = this as EmitInviteTokenResponseDto;
-  return 'EmitInviteTokenResponseDto(token: ${_this.token}, expiresAt: ${_this.expiresAt})';
+  return 'EmitInviteTokenResponseDto(inviteCode: ${_this.inviteCode}, expiresAt: ${_this.expiresAt})';
 }
 
 
@@ -660,7 +663,7 @@ abstract mixin class $EmitInviteTokenResponseDtoCopyWith<$Res>  {
   factory $EmitInviteTokenResponseDtoCopyWith(EmitInviteTokenResponseDto value, $Res Function(EmitInviteTokenResponseDto) _then) = _$EmitInviteTokenResponseDtoCopyWithImpl;
 @useResult
 $Res call({
- String? token,@JsonKey(name: 'expires_at') String? expiresAt
+@JsonKey(name: 'invite_code') String? inviteCode,@JsonKey(name: 'expires_at') String? expiresAt
 });
 
 
@@ -677,9 +680,9 @@ class _$EmitInviteTokenResponseDtoCopyWithImpl<$Res>
 
 /// Create a copy of EmitInviteTokenResponseDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? token = freezed,Object? expiresAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? inviteCode = freezed,Object? expiresAt = freezed,}) {
   return _then(EmitInviteTokenResponseDto(
-token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
+inviteCode: freezed == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
 as String?,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -766,10 +769,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? token, @JsonKey(name: 'expires_at')  String? expiresAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'invite_code')  String? inviteCode, @JsonKey(name: 'expires_at')  String? expiresAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EmitInviteTokenResponseDto() when $default != null:
-return $default(_that.token,_that.expiresAt);case _:
+return $default(_that.inviteCode,_that.expiresAt);case _:
   return orElse();
 
 }
@@ -787,10 +790,10 @@ return $default(_that.token,_that.expiresAt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? token, @JsonKey(name: 'expires_at')  String? expiresAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'invite_code')  String? inviteCode, @JsonKey(name: 'expires_at')  String? expiresAt)  $default,) {final _that = this;
 switch (_that) {
 case _EmitInviteTokenResponseDto():
-return $default(_that.token,_that.expiresAt);case _:
+return $default(_that.inviteCode,_that.expiresAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -807,10 +810,10 @@ return $default(_that.token,_that.expiresAt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? token, @JsonKey(name: 'expires_at')  String? expiresAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'invite_code')  String? inviteCode, @JsonKey(name: 'expires_at')  String? expiresAt)?  $default,) {final _that = this;
 switch (_that) {
 case _EmitInviteTokenResponseDto() when $default != null:
-return $default(_that.token,_that.expiresAt);case _:
+return $default(_that.inviteCode,_that.expiresAt);case _:
   return null;
 
 }
@@ -822,10 +825,10 @@ return $default(_that.token,_that.expiresAt);case _:
 @JsonSerializable()
 
 class _EmitInviteTokenResponseDto implements EmitInviteTokenResponseDto {
-  const _EmitInviteTokenResponseDto({this.token, @JsonKey(name: 'expires_at') this.expiresAt});
+  const _EmitInviteTokenResponseDto({@JsonKey(name: 'invite_code') this.inviteCode, @JsonKey(name: 'expires_at') this.expiresAt});
   factory _EmitInviteTokenResponseDto.fromJson(Map<String, dynamic> json) => _$EmitInviteTokenResponseDtoFromJson(json);
 
-@override final  String? token;
+@override@JsonKey(name: 'invite_code') final  String? inviteCode;
 @override@JsonKey(name: 'expires_at') final  String? expiresAt;
 
 /// Create a copy of EmitInviteTokenResponseDto
@@ -841,18 +844,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmitInviteTokenResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmitInviteTokenResponseDto&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,token,expiresAt);
+    return Object.hash(runtimeType,inviteCode,expiresAt);
 }
 
 @override
 String toString() {
-    return 'EmitInviteTokenResponseDto(token: $token, expiresAt: $expiresAt)';
+    return 'EmitInviteTokenResponseDto(inviteCode: $inviteCode, expiresAt: $expiresAt)';
 }
 
 
@@ -863,7 +866,7 @@ abstract mixin class _$EmitInviteTokenResponseDtoCopyWith<$Res> implements $Emit
   factory _$EmitInviteTokenResponseDtoCopyWith(_EmitInviteTokenResponseDto value, $Res Function(_EmitInviteTokenResponseDto) _then) = __$EmitInviteTokenResponseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String? token,@JsonKey(name: 'expires_at') String? expiresAt
+@JsonKey(name: 'invite_code') String? inviteCode,@JsonKey(name: 'expires_at') String? expiresAt
 });
 
 
@@ -880,9 +883,9 @@ class __$EmitInviteTokenResponseDtoCopyWithImpl<$Res>
 
 /// Create a copy of EmitInviteTokenResponseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? token = freezed,Object? expiresAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? inviteCode = freezed,Object? expiresAt = freezed,}) {
   return _then(_EmitInviteTokenResponseDto(
-token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
+inviteCode: freezed == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
 as String?,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -895,7 +898,7 @@ as String?,
 /// @nodoc
 mixin _$ConsumeInviteTokenRequestDto {
 
- String get token;
+@JsonKey(name: 'invite_code') String get inviteCode;
 /// Create a copy of ConsumeInviteTokenRequestDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -909,20 +912,20 @@ $ConsumeInviteTokenRequestDtoCopyWith<ConsumeInviteTokenRequestDto> get copyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ConsumeInviteTokenRequestDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConsumeInviteTokenRequestDto&&(identical(other.token, _this.token) || other.token == _this.token));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConsumeInviteTokenRequestDto&&(identical(other.inviteCode, _this.inviteCode) || other.inviteCode == _this.inviteCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ConsumeInviteTokenRequestDto;
-  return Object.hash(runtimeType,_this.token);
+  return Object.hash(runtimeType,_this.inviteCode);
 }
 
 @override
 String toString() {
   final _this = this as ConsumeInviteTokenRequestDto;
-  return 'ConsumeInviteTokenRequestDto(token: ${_this.token})';
+  return 'ConsumeInviteTokenRequestDto(inviteCode: ${_this.inviteCode})';
 }
 
 
@@ -933,7 +936,7 @@ abstract mixin class $ConsumeInviteTokenRequestDtoCopyWith<$Res>  {
   factory $ConsumeInviteTokenRequestDtoCopyWith(ConsumeInviteTokenRequestDto value, $Res Function(ConsumeInviteTokenRequestDto) _then) = _$ConsumeInviteTokenRequestDtoCopyWithImpl;
 @useResult
 $Res call({
- String token
+@JsonKey(name: 'invite_code') String inviteCode
 });
 
 
@@ -950,9 +953,9 @@ class _$ConsumeInviteTokenRequestDtoCopyWithImpl<$Res>
 
 /// Create a copy of ConsumeInviteTokenRequestDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? token = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? inviteCode = null,}) {
   return _then(ConsumeInviteTokenRequestDto(
-token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
+inviteCode: null == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -1038,10 +1041,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'invite_code')  String inviteCode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConsumeInviteTokenRequestDto() when $default != null:
-return $default(_that.token);case _:
+return $default(_that.inviteCode);case _:
   return orElse();
 
 }
@@ -1059,10 +1062,10 @@ return $default(_that.token);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'invite_code')  String inviteCode)  $default,) {final _that = this;
 switch (_that) {
 case _ConsumeInviteTokenRequestDto():
-return $default(_that.token);case _:
+return $default(_that.inviteCode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1079,10 +1082,10 @@ return $default(_that.token);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'invite_code')  String inviteCode)?  $default,) {final _that = this;
 switch (_that) {
 case _ConsumeInviteTokenRequestDto() when $default != null:
-return $default(_that.token);case _:
+return $default(_that.inviteCode);case _:
   return null;
 
 }
@@ -1094,10 +1097,10 @@ return $default(_that.token);case _:
 @JsonSerializable()
 
 class _ConsumeInviteTokenRequestDto implements ConsumeInviteTokenRequestDto {
-  const _ConsumeInviteTokenRequestDto({required this.token});
+  const _ConsumeInviteTokenRequestDto({@JsonKey(name: 'invite_code') required this.inviteCode});
   factory _ConsumeInviteTokenRequestDto.fromJson(Map<String, dynamic> json) => _$ConsumeInviteTokenRequestDtoFromJson(json);
 
-@override final  String token;
+@override@JsonKey(name: 'invite_code') final  String inviteCode;
 
 /// Create a copy of ConsumeInviteTokenRequestDto
 /// with the given fields replaced by the non-null parameter values.
@@ -1112,18 +1115,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConsumeInviteTokenRequestDto&&(identical(other.token, token) || other.token == token));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConsumeInviteTokenRequestDto&&(identical(other.inviteCode, inviteCode) || other.inviteCode == inviteCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,token);
+    return Object.hash(runtimeType,inviteCode);
 }
 
 @override
 String toString() {
-    return 'ConsumeInviteTokenRequestDto(token: $token)';
+    return 'ConsumeInviteTokenRequestDto(inviteCode: $inviteCode)';
 }
 
 
@@ -1134,7 +1137,7 @@ abstract mixin class _$ConsumeInviteTokenRequestDtoCopyWith<$Res> implements $Co
   factory _$ConsumeInviteTokenRequestDtoCopyWith(_ConsumeInviteTokenRequestDto value, $Res Function(_ConsumeInviteTokenRequestDto) _then) = __$ConsumeInviteTokenRequestDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String token
+@JsonKey(name: 'invite_code') String inviteCode
 });
 
 
@@ -1151,9 +1154,9 @@ class __$ConsumeInviteTokenRequestDtoCopyWithImpl<$Res>
 
 /// Create a copy of ConsumeInviteTokenRequestDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? token = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? inviteCode = null,}) {
   return _then(_ConsumeInviteTokenRequestDto(
-token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
+inviteCode: null == inviteCode ? _self.inviteCode : inviteCode // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

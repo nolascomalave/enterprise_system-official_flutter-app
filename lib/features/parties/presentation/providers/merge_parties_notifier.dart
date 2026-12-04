@@ -16,6 +16,9 @@ class MergePartiesNotifier extends _$MergePartiesNotifier {
     required String sourcePartyId,
     required String targetPartyId,
   }) async {
+    // Igual que en UpdateParty: el provider se lee desde un diálogo y debe
+    // sobrevivir al await de la operación.
+    final link = ref.keepAlive();
     state = const AsyncLoading();
     try {
       final useCase = await ref.read(mergePartiesUseCaseProvider.future);
@@ -29,6 +32,8 @@ class MergePartiesNotifier extends _$MergePartiesNotifier {
     } catch (error, stack) {
       state = AsyncError(error, stack);
       rethrow;
+    } finally {
+      link.close();
     }
   }
 }

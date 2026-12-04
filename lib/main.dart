@@ -5,5 +5,12 @@ import 'app.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: EnterpriseApp()));
+  runApp(
+    ProviderScope(
+      // Los reintentos automáticos de Riverpod ocultan los errores 4xx y
+      // multiplican las peticiones. Cada pantalla ya ofrece "Reintentar".
+      retry: (retryCount, error) => null,
+      child: const EnterpriseApp(),
+    ),
+  );
 }

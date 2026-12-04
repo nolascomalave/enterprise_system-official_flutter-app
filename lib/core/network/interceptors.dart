@@ -66,6 +66,14 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
       return;
     }
 
+    // Si el logout ya limpió el token, no tiene sentido intentar refrescar:
+    // provocaría una tormenta de /auth/refresh con 401/429.
+    final accessToken = await _storage.readAccessToken();
+    if (accessToken == null || accessToken.isEmpty) {
+      handler.next(err);
+      return;
+    }
+
     try {
       final refreshResponse = await _refreshClient.post<Map<String, dynamic>>(
         '/auth/refresh',

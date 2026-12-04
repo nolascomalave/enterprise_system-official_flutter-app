@@ -320,18 +320,6 @@ abstract class AppLocalizations {
   /// **'Collapse menu'**
   String get collapseMenu;
 
-  /// No description provided for @askAi.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask AI'**
-  String get askAi;
-
-  /// No description provided for @askAiSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask AI — coming soon'**
-  String get askAiSoon;
-
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
@@ -769,6 +757,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Job title'**
   String get jobTitle;
+
+  /// No description provided for @jobsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get jobsTitle;
+
+  /// No description provided for @jobsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization job catalog'**
+  String get jobsSubtitle;
+
+  /// No description provided for @newJob.
+  ///
+  /// In en, this message translates to:
+  /// **'New Job'**
+  String get newJob;
+
+  /// No description provided for @jobsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs yet'**
+  String get jobsEmpty;
+
+  /// No description provided for @jobsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load jobs'**
+  String get jobsError;
+
+  /// No description provided for @jobCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Job created successfully'**
+  String get jobCreated;
+
+  /// No description provided for @createJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Job'**
+  String get createJobTitle;
+
+  /// No description provided for @jobFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Job family'**
+  String get jobFamily;
+
+  /// No description provided for @jobCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get jobCode;
+
+  /// No description provided for @minSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum salary'**
+  String get minSalary;
+
+  /// No description provided for @maxSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum salary'**
+  String get maxSalary;
+
+  /// No description provided for @selectJobFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a family'**
+  String get selectJobFamily;
+
+  /// No description provided for @couldNotCreateJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create job'**
+  String get couldNotCreateJob;
 
   /// No description provided for @departmentLabel.
   ///
@@ -1322,6 +1388,12 @@ abstract class AppLocalizations {
   /// **'Could not load applications'**
   String get appsError;
 
+  /// No description provided for @appsForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to manage client applications.'**
+  String get appsForbidden;
+
   /// No description provided for @appActive.
   ///
   /// In en, this message translates to:
@@ -1663,6 +1735,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not issue the token.'**
   String get couldNotIssueToken;
+
+  /// No description provided for @relationshipAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A relationship with this holding already exists.'**
+  String get relationshipAlreadyExists;
 
   /// No description provided for @couldNotReject.
   ///

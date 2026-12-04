@@ -6,6 +6,7 @@ abstract final class BranchRoutes {
   static const String departments = '/departments';
   static const String corporateRelationships = '/corporate-relationships';
   static const String settings = '/settings';
+  static const String jobs = '/jobs';
 
   static const List<String> all = [
     dashboard,
@@ -14,6 +15,7 @@ abstract final class BranchRoutes {
     departments,
     corporateRelationships,
     settings,
+    jobs,
   ];
 
   /// Índice de rama para una ruta del menú RBAC (o null si no está implementada).

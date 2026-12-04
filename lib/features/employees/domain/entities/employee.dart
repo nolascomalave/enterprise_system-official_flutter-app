@@ -51,11 +51,38 @@ class Employee {
 
 /// Puesto de trabajo.
 class Job {
-  const Job({required this.id, required this.title, this.code = ''});
+  const Job({
+    required this.id,
+    required this.title,
+    this.code = '',
+    this.jobFamilyId,
+    this.description,
+    this.minSalary,
+    this.maxSalary,
+  });
 
   final String id;
   final String title;
   final String code;
+  final String? jobFamilyId;
+  final String? description;
+  final String? minSalary;
+  final String? maxSalary;
+}
+
+/// Familia de puestos (`GET /job-families`).
+class JobFamily {
+  const JobFamily({
+    required this.id,
+    required this.name,
+    this.code = '',
+    this.description,
+  });
+
+  final String id;
+  final String name;
+  final String code;
+  final String? description;
 }
 
 /// Departamento.

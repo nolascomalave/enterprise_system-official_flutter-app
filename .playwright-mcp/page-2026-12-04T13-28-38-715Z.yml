@@ -1,0 +1,38 @@
+- generic [ref=f1e3]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - generic:
+                - button "Volver a iniciar sesión" [active] [ref=f1e6]
+                - generic [ref=f1e7]: Enterprise App
+                - generic [ref=f1e8]: Registra tu empresa
+                - generic [ref=f1e9]: Crea tu espacio de trabajo y tu cuenta de administrador.
+                - generic [ref=f1e10]: Datos de la empresa
+                - generic [ref=f1e11]: Datos del administrador
+                - generic [ref=f1e12]: Nombre de la empresa
+                - generic [ref=f1e13]: Nombre
+                - generic [ref=f1e14]: Apellido
+                - textbox "Acme Corporation" [ref=f1e16]
+                - textbox "Ana" [ref=f1e18]
+                - textbox "García" [ref=f1e20]
+                - generic [ref=f1e21]: Tax ID
+                - generic [ref=f1e22]: Correo electrónico
+                - textbox "B12345678" [ref=f1e24]
+                - textbox "nombre@empresa.com" [ref=f1e26]
+                - generic [ref=f1e27]: Slug
+                - generic [ref=f1e28]: Contraseña
+                - generic [ref=f1e29]:
+                  - textbox "acme-corporation" [ref=f1e30]
+                  - generic [ref=f1e31]: Identificador URL. Puedes editar el valor generado.
+                - generic [ref=f1e32]: Confirmar contraseña
+                - generic [ref=f1e33]:
+                  - textbox "••••••••" [ref=f1e34]
+                  - button [ref=f1e35]
+                - generic [ref=f1e36]:
+                  - textbox "••••••••" [ref=f1e37]
+                  - button [ref=f1e38]
+                - button "Crear empresa" [ref=f1e39]
+                - button "Volver a iniciar sesión" [ref=f1e40]

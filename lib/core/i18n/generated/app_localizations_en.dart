@@ -125,12 +125,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collapseMenu => 'Collapse menu';
 
   @override
-  String get askAi => 'Ask AI';
-
-  @override
-  String get askAiSoon => 'Ask AI — coming soon';
-
-  @override
   String get navHome => 'Home';
 
   @override
@@ -350,6 +344,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobTitle => 'Job title';
+
+  @override
+  String get jobsTitle => 'Jobs';
+
+  @override
+  String get jobsSubtitle => 'Organization job catalog';
+
+  @override
+  String get newJob => 'New Job';
+
+  @override
+  String get jobsEmpty => 'No jobs yet';
+
+  @override
+  String get jobsError => 'Could not load jobs';
+
+  @override
+  String get jobCreated => 'Job created successfully';
+
+  @override
+  String get createJobTitle => 'New Job';
+
+  @override
+  String get jobFamily => 'Job family';
+
+  @override
+  String get jobCode => 'Code';
+
+  @override
+  String get minSalary => 'Minimum salary';
+
+  @override
+  String get maxSalary => 'Maximum salary';
+
+  @override
+  String get selectJobFamily => 'Select a family';
+
+  @override
+  String get couldNotCreateJob => 'Could not create job';
 
   @override
   String get departmentLabel => 'Department';
@@ -638,6 +671,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appsError => 'Could not load applications';
 
   @override
+  String get appsForbidden =>
+      'You don\'t have permission to manage client applications.';
+
+  @override
   String get appActive => 'Active';
 
   @override
@@ -817,6 +854,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldNotIssueToken => 'Could not issue the token.';
+
+  @override
+  String get relationshipAlreadyExists =>
+      'A relationship with this holding already exists.';
 
   @override
   String get couldNotReject => 'Could not reject.';

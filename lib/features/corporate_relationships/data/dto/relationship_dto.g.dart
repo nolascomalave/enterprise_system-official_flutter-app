@@ -66,33 +66,37 @@ _InitiateRelationshipRequestDto _$InitiateRelationshipRequestDtoFromJson(
   Map<String, dynamic> json,
 ) => _InitiateRelationshipRequestDto(
   holdingTenantId: json['holding_tenant_id'] as String,
+  relationshipType: json['relationship_type'] as String? ?? 'SUBSIDIARY_OF',
 );
 
 Map<String, dynamic> _$InitiateRelationshipRequestDtoToJson(
   _InitiateRelationshipRequestDto instance,
-) => <String, dynamic>{'holding_tenant_id': instance.holdingTenantId};
+) => <String, dynamic>{
+  'holding_tenant_id': instance.holdingTenantId,
+  'relationship_type': instance.relationshipType,
+};
 
 _EmitInviteTokenResponseDto _$EmitInviteTokenResponseDtoFromJson(
   Map<String, dynamic> json,
 ) => _EmitInviteTokenResponseDto(
-  token: json['token'] as String?,
+  inviteCode: json['invite_code'] as String?,
   expiresAt: json['expires_at'] as String?,
 );
 
 Map<String, dynamic> _$EmitInviteTokenResponseDtoToJson(
   _EmitInviteTokenResponseDto instance,
 ) => <String, dynamic>{
-  'token': instance.token,
+  'invite_code': instance.inviteCode,
   'expires_at': instance.expiresAt,
 };
 
 _ConsumeInviteTokenRequestDto _$ConsumeInviteTokenRequestDtoFromJson(
   Map<String, dynamic> json,
-) => _ConsumeInviteTokenRequestDto(token: json['token'] as String);
+) => _ConsumeInviteTokenRequestDto(inviteCode: json['invite_code'] as String);
 
 Map<String, dynamic> _$ConsumeInviteTokenRequestDtoToJson(
   _ConsumeInviteTokenRequestDto instance,
-) => <String, dynamic>{'token': instance.token};
+) => <String, dynamic>{'invite_code': instance.inviteCode};
 
 _RelationshipReasonRequestDto _$RelationshipReasonRequestDtoFromJson(
   Map<String, dynamic> json,

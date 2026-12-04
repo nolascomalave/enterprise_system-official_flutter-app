@@ -17,21 +17,26 @@ class UpdatePartyNotifier extends _$UpdatePartyNotifier {
     required String partyId,
     required UpdatePartyParams data,
   }) async {
+    // La acción se lanza desde un diálogo con `ref.read`; sin keepAlive el
+    // provider autoDispose se destruiría durante el await.
+    final link = ref.keepAlive();
     state = const AsyncLoading();
     try {
       final useCase = await ref.read(updatePartyUseCaseProvider.future);
       await useCase(partyId, data);
 
+      // La actualización ya se completó. El detalle y la lista se refrescan
+      // en segundo plano; un fallo de refresco no debe reportarse como fallo
+      // de la actualización.
       ref.invalidate(partyDetailProvider(partyId));
       ref.invalidate(partiesProvider);
-
-      // Espera el refresco del detalle para que la UI se actualice al cerrar.
-      await ref.read(partyDetailProvider(partyId).future);
 
       state = const AsyncData(null);
     } catch (error, stack) {
       state = AsyncError(error, stack);
       rethrow;
+    } finally {
+      link.close();
     }
   }
 }

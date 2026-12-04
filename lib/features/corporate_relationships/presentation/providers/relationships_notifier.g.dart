@@ -41,7 +41,7 @@ final class RelationshipsNotifierProvider
 }
 
 String _$relationshipsNotifierHash() =>
-    r'4419539ee915075e469528a18fa57a6ec6219357';
+    r'f30c6a0047e3f08014263a34c763bb44c030c030';
 
 /// Lista de relaciones corporativas + acciones de la máquina de estados.
 

@@ -36,7 +36,7 @@ final class LogoutNotifierProvider
   LogoutNotifier create() => LogoutNotifier();
 }
 
-String _$logoutNotifierHash() => r'3776421aa9d0d3a4bca79ad57bf140d2aa085dc8';
+String _$logoutNotifierHash() => r'5db86b7c1f753e8d9fc7321f7026b31c1ffb0328';
 
 /// Cierra la sesión y limpia los datos de usuario en memoria.
 
